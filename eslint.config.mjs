@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Builds de apps publicados como arquivos estáticos (ex.: Xadrez Quest).
+    "public/xadrez/**",
   ]),
 ]);
 

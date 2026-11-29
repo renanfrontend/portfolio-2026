@@ -15,6 +15,26 @@ export const projectsCopy: Record<string, ProjectCopy> = {
         "Painel de gestão e recursos comerciais em desenvolvimento; não apresentados como já disponíveis em produção."
     ]
 },
+  "xadrez-quest": {
+    title: "Xadrez Quest",
+    summary:
+      "App para aprender xadrez do zero: trilha de aulas curtas, partidas contra o computador em três níveis e desafios online com convite pelo WhatsApp.",
+    coverAlt:
+      "Três telas do Xadrez Quest no celular: a trilha de aulas, a aula do cavalo com o percurso em L desenhado no tabuleiro e uma partida no nível iniciante.",
+    galleryAlt: [],
+    challenge:
+      "Quem está começando no xadrez trava sempre na mesma dúvida: para onde cada peça pode ir? Vídeos e regras escritas não resolvem; é preciso ver no tabuleiro, lance a lance, e ter um adversário do seu tamanho.",
+    solution:
+      "App em React Native e Expo, com uma única base de código para Android e web. No nível iniciante, o tabuleiro desenha o percurso da peça (o cavalo mostra o L inteiro), pede um segundo toque para confirmar e pinta de vermelho as casas onde a peça seria capturada. O computador é um motor próprio em TypeScript (negamax com poda alfa-beta, aprofundamento iterativo e busca de capturas), com força e ajudas definidas pelo nível. O online usa Supabase Realtime para os lances e a lista de quem está conectado. Cada lance passa por funções SQL que conferem a vez e a ordem, e as telas dependem apenas de uma porta, seguindo a Clean Architecture.",
+    contribution:
+      "Projeto individual: game design das 21 aulas, peças desenhadas em SVG, motor de xadrez, arquitetura, interface, banco de dados, testes e publicação.",
+    outcomes: [
+      "Versão web publicada neste site e APK Android gerado pelo GitHub Actions.",
+      "Testes que validam todas as posições das aulas e checam o motor em mate em 1, peça solta e tempo de resposta.",
+      "Três níveis contra o computador, do iniciante com dica e lance desfeito ao avançado sem ajuda.",
+      "Partidas online com convite direto, link e código de 6 letras.",
+    ],
+  },
   "lazuli-arcade": {
     title: "Lazuli Arcade",
     summary:

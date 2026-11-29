@@ -17,6 +17,22 @@ export const projectsBase: ProjectBase[] = [
     updatedAt: "2026-10-14",
   },
   {
+    id: "xadrez-quest",
+    slug: "xadrez-quest",
+    category: "games",
+    technologies: ["React Native", "Expo", "TypeScript", "Zustand", "Reanimated", "chess.js", "Supabase Realtime", "GitHub Actions"],
+    kind: "personal",
+    status: "live",
+    featured: true,
+    cover: { src: "/images/projects/xadrez-quest.png", width: 1440, height: 900 },
+    gallery: [],
+    repositoryUrl: github("xadrez-quest"),
+    // A versão web é exportada pelo Expo e servida pelo próprio site em public/xadrez.
+    liveUrl: "https://renanaugusto.com.br/xadrez",
+    createdAt: "2026-11-29",
+    updatedAt: "2026-11-29",
+  },
+  {
     id: "lazuli-arcade",
     slug: "lazuli-arcade",
     category: "games",
@@ -163,4 +179,4 @@ export const projectsBase: ProjectBase[] = [
  * Ordem dos destaques na home: os melhores projetos com site no ar.
  * Projetos do GitHub com o tópico "portfolio-destaque" entram depois destes.
  */
-export const highlightOrder = ["barbershop", "visionstock-ai", "logiflow-3d", "lazuli-arcade", "upbeats-karaoke-player", "fnaf-web", "manor-escape", "gemini-beyond-prompts", "escudo-cidadao"];
+export const highlightOrder = ["barbershop", "xadrez-quest", "visionstock-ai", "logiflow-3d", "lazuli-arcade", "upbeats-karaoke-player", "fnaf-web", "manor-escape", "gemini-beyond-prompts", "escudo-cidadao"];

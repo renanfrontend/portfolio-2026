@@ -10,6 +10,14 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/favicon.ico", destination: "/icon.svg", permanent: true }];
   },
+  // Xadrez Quest: app Expo exportado em public/xadrez. Arquivos existentes são servidos antes;
+  // qualquer outra rota do app (ex.: /xadrez/convite/K7Q2MD) cai no index.html da SPA.
+  async rewrites() {
+    return [
+      { source: "/xadrez", destination: "/xadrez/index.html" },
+      { source: "/xadrez/:path*", destination: "/xadrez/index.html" },
+    ];
+  },
   images: {
     // Capas dos projetos importados do GitHub (cartão gerado pelo próprio GitHub).
     remotePatterns: [{ protocol: "https", hostname: "opengraph.githubassets.com" }],

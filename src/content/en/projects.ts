@@ -15,6 +15,26 @@ export const projectsCopy: Record<string, ProjectCopy> = {
         "Management and commercial features are under development and are not represented as already deployed."
     ]
 },
+  "xadrez-quest": {
+    title: "Xadrez Quest",
+    summary:
+      "An app that teaches chess from scratch: a path of short lessons, games against the computer at three levels and online challenges with WhatsApp invites.",
+    coverAlt:
+      "Three Xadrez Quest phone screens: the lesson path, the knight lesson with its L-shaped route drawn on the board, and a beginner-level game.",
+    galleryAlt: [],
+    challenge:
+      "Beginners keep getting stuck on the same question: where can this piece go? Videos and written rules don't solve it. You need to see it on the board, move by move, against an opponent at your level.",
+    solution:
+      "A React Native and Expo app with a single codebase for Android and web. At the beginner level, the board draws the piece's route (the knight shows the whole L), asks for a second tap to confirm, and paints squares where the piece would be captured in red. The computer is a custom TypeScript engine (negamax with alpha-beta pruning, iterative deepening and capture search) whose strength and assists depend on the level. Online play uses Supabase Realtime for moves and for the list of connected players. Every move goes through SQL functions that check turn and order, and screens depend only on a port, following Clean Architecture.",
+    contribution:
+      "Solo project: game design of the 21 lessons, SVG chess pieces, chess engine, architecture, interface, database, tests and release.",
+    outcomes: [
+      "Web version published on this site and an Android APK built by GitHub Actions.",
+      "Tests that validate every lesson position and check the engine on mate-in-one, hanging pieces and response time.",
+      "Three levels against the computer, from beginner with hints and undo to advanced with no help.",
+      "Online games with direct invites, links and 6-letter codes.",
+    ],
+  },
   "lazuli-arcade": {
     title: "Lazuli Arcade",
     summary:
