@@ -35,6 +35,25 @@ export const projectsCopy: Record<string, ProjectCopy> = {
       "Partidas online com convite direto, link e código de 6 letras.",
     ],
   },
+  "violao-quest": {
+    title: "Violão Quest",
+    summary:
+      "App para aprender violão jogando: 6 mundos e 36 fases, do primeiro acorde à improvisação, com treino de ouvido, ritmo no tempo e dicionário de acordes.",
+    coverAlt:
+      "Três telas do Violão Quest no celular: o mapa de fases do mundo dos primeiros acordes, um exercício de levada com setas e a aula do acorde de Sol maior no braço do violão.",
+    galleryAlt: [],
+    challenge:
+      "Quem aprende violão sozinho desiste cedo: vídeo longo, pouco retorno sobre o que está certo e nenhum hábito diário. A ideia foi transformar a trilha de estudo em fases curtas, com retorno imediato a cada exercício.",
+    solution:
+      "App em React Native e Expo, com uma base de código para Android, iOS e web. São 150 exercícios em seis formatos: explicação, pergunta, treino de ouvido, montar o acorde no braço, encontrar a nota e tocar a levada no tempo, com cada batida avaliada. Vidas, combo, estrelas, XP e sequência diária mantêm o hábito. Os 42 sons do app são sintetizados por um script próprio, sem gravações. A assinatura usa RevenueCat atrás de uma porta de cobrança.",
+    contribution:
+      "Projeto individual: game design, trilha pedagógica, diagramas do braço em SVG, síntese de áudio, arquitetura, interface, monetização, páginas legais e publicação.",
+    outcomes: [
+      "Versão web publicada na Vercel e APK Android gerado pelo GitHub Actions.",
+      "Dicionário com 27 acordes tocáveis, afinador de referência e metrônomo.",
+      "Modelo grátis e Premium com teste de 7 dias, preparado para a Play Store.",
+    ],
+  },
   "lazuli-arcade": {
     title: "Lazuli Arcade",
     summary:

@@ -33,6 +33,20 @@ export const projectsBase: ProjectBase[] = [
     updatedAt: "2026-11-29",
   },
   {
+    id: "violao-quest",
+    slug: "violao-quest",
+    category: "games",
+    technologies: ["React Native", "Expo", "TypeScript", "Zustand", "Reanimated", "react-native-svg", "RevenueCat", "GitHub Actions"],
+    kind: "personal",
+    status: "live",
+    featured: true,
+    cover: { src: "/images/projects/violao-quest.png", width: 1440, height: 900 },
+    gallery: [],
+    repositoryUrl: github("violao-quest"),
+    liveUrl: "https://violao-quest-xi.vercel.app",
+    updatedAt: "2026-11-14",
+  },
+  {
     id: "lazuli-arcade",
     slug: "lazuli-arcade",
     category: "games",
@@ -179,4 +193,4 @@ export const projectsBase: ProjectBase[] = [
  * Ordem dos destaques na home: os melhores projetos com site no ar.
  * Projetos do GitHub com o tópico "portfolio-destaque" entram depois destes.
  */
-export const highlightOrder = ["barbershop", "xadrez-quest", "visionstock-ai", "logiflow-3d", "lazuli-arcade", "upbeats-karaoke-player", "fnaf-web", "manor-escape", "gemini-beyond-prompts", "escudo-cidadao"];
+export const highlightOrder = ["barbershop", "xadrez-quest", "violao-quest", "visionstock-ai", "logiflow-3d", "lazuli-arcade", "upbeats-karaoke-player", "fnaf-web", "manor-escape", "gemini-beyond-prompts", "escudo-cidadao"];

@@ -35,6 +35,25 @@ export const projectsCopy: Record<string, ProjectCopy> = {
       "Online games with direct invites, links and 6-letter codes.",
     ],
   },
+  "violao-quest": {
+    title: "Violão Quest",
+    summary:
+      "An app that teaches acoustic guitar as a game: 6 worlds and 36 levels, from the first chord to improvisation, with ear training, timed rhythm and a chord dictionary.",
+    coverAlt:
+      "Three Violão Quest phone screens: the level map of the first-chords world, a strumming exercise with arrows and the G major chord lesson on the fretboard.",
+    galleryAlt: [],
+    challenge:
+      "Self-taught guitar learners quit early: long videos, little feedback on what is right and no daily habit. The idea was to turn the study path into short levels with instant feedback on every exercise.",
+    solution:
+      "A React Native and Expo app with one codebase for Android, iOS and web. It has 150 exercises in six formats: explanation, quiz, ear training, building the chord on the fretboard, finding the note and playing the strum in time, with every beat graded. Lives, combos, stars, XP and a daily streak keep the habit going. All 42 sounds are synthesized by a custom script, with no recordings. The subscription uses RevenueCat behind a billing port.",
+    contribution:
+      "Solo project: game design, learning path, SVG fretboard diagrams, audio synthesis, architecture, interface, monetization, legal pages and release.",
+    outcomes: [
+      "Web version published on Vercel and an Android APK built by GitHub Actions.",
+      "Dictionary of 27 playable chords, a reference tuner and a metronome.",
+      "Free and Premium plans with a 7-day trial, ready for the Play Store.",
+    ],
+  },
   "lazuli-arcade": {
     title: "Lazuli Arcade",
     summary:
