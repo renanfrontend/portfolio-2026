@@ -1,6 +1,44 @@
 import type { ProjectCopy } from "@/features/projects/types";
 
 export const projectsCopy: Record<string, ProjectCopy> = {
+  "nadia-freitas-plataforma": {
+    title: "Plataforma Holística · Nádia Freitas",
+    summary:
+      "Estúdio digital para uma numeróloga e taróloga: agenda online, sala de consulta, Mesa de Tarot, mapa numerológico e Mesa Radiônica num só painel.",
+    coverAlt:
+      "Duas telas da plataforma em tons de creme e dourado: o Painel Geral com indicadores e a Mesa de Tarot com uma tiragem de três cartas.",
+    galleryAlt: [],
+    challenge:
+      "Os atendimentos da cliente são 100% online, mas a agenda, as anotações e as ferramentas de cada consulta ficavam espalhadas em aplicativos diferentes. Ela precisava conduzir a sessão inteira num lugar só, sem perder o histórico de cada consulente.",
+    solution:
+      "Painel em React e TypeScript estrito com sete módulos: painel geral com indicadores e gráfico por modalidade, agenda com filtros por serviço e status, sala de consulta com cronômetro e prontuário em tempo real, Mesa de Tarot com os 22 Arcanos Maiores e três tiragens, mapa de Numerologia Pitagórica com radar da frequência das letras, protocolo guiado de Mesa Radiônica e gestão de consulentes, eventos e feedbacks.",
+    contribution:
+      "Projeto freelance: levantamento com a cliente, design de interface, regras de cálculo numerológico, conteúdo das cartas e desenvolvimento do front-end.",
+    outcomes: [
+      "Protótipo navegável completo, com dados de demonstração, para validar os fluxos com a cliente.",
+      "Identidade visual alinhada ao perfil dela no Instagram.",
+      "Próximos passos: back-end com autenticação, prontuários protegidos pela LGPD e videochamada real.",
+    ],
+  },
+  "nadia-freitas-ano-pessoal": {
+    title: "Ano Pessoal · Nádia Freitas",
+    summary:
+      "Funil de captação para uma numeróloga: a visitante informa nome e data de nascimento, deixa o contato e vê na hora o seu Ano Pessoal.",
+    coverAlt:
+      "Três telas da calculadora no celular: a página inicial, o resultado do Ano Pessoal 5 e o passo que pede e-mail e WhatsApp.",
+    galleryAlt: [],
+    challenge:
+      "Transformar os seguidores do Instagram da cliente em contatos qualificados, oferecendo de graça uma amostra do trabalho dela que funcione bem no celular.",
+    solution:
+      "Página em React e TypeScript estrito com funil de dois passos até o resultado. O cálculo pitagórico do Ano Pessoal considera o ciclo a partir do último aniversário e mostra a conta na tela. Cada um dos 9 anos traz leitura sobre trabalho, dinheiro, amor e o padrão a quebrar. O resultado pode ser enviado pelo WhatsApp ou por e-mail, copiado ou impresso, e um painel exporta os cadastros em CSV.",
+    contribution:
+      "Projeto freelance: copy do funil, design mobile-first, lógica de cálculo, textos dos ciclos e desenvolvimento do front-end.",
+    outcomes: [
+      "Funil completo e responsivo, da chamada inicial ao resultado compartilhável.",
+      "Captura de e-mail e WhatsApp com máscara brasileira e opção para telefone do exterior.",
+      "Próximos passos: persistir os leads e enviar o resultado automaticamente.",
+    ],
+  },
   "barbershop": {
     "title": "Barber Shop",
     "summary": "Aplicação de agendamento de barbearias com identidade visual original em tema escuro e roxo, login Google e reservas persistidas em PostgreSQL.",

@@ -1,6 +1,44 @@
 import type { ProjectCopy } from "@/features/projects/types";
 
 export const projectsCopy: Record<string, ProjectCopy> = {
+  "nadia-freitas-plataforma": {
+    title: "Holistic Platform · Nádia Freitas",
+    summary:
+      "A digital studio for a numerologist and tarot reader: online schedule, consultation room, tarot table, numerology chart and radionic table in one dashboard.",
+    coverAlt:
+      "Two screens of the platform in cream and gold: the overview with KPIs and the tarot table with a three-card spread.",
+    galleryAlt: [],
+    challenge:
+      "The client works fully online, but her schedule, notes and session tools were spread across different apps. She needed to run a whole session in one place without losing each client's history.",
+    solution:
+      "A dashboard in React and strict TypeScript with seven modules: an overview with KPIs and a chart by service, a schedule filtered by service and status, a consultation room with a timer and live session notes, a tarot table with the 22 Major Arcana and three spreads, a Pythagorean numerology chart with a radar of letter frequencies, a guided radionic table protocol, and client, event and feedback management.",
+    contribution:
+      "Freelance project: requirements with the client, interface design, numerology calculation rules, card content and front-end development.",
+    outcomes: [
+      "A complete clickable prototype with demo data, to validate the flows with the client.",
+      "Visual identity matching her Instagram profile.",
+      "Next steps: a back end with authentication, client records protected under Brazil's data protection law (LGPD) and real video calls.",
+    ],
+  },
+  "nadia-freitas-ano-pessoal": {
+    title: "Personal Year · Nádia Freitas",
+    summary:
+      "A lead funnel for a numerologist: visitors enter their name and birth date, leave their contact details and instantly see their Personal Year.",
+    coverAlt:
+      "Three phone screens of the calculator: the landing page, the Personal Year 5 result and the step that asks for email and WhatsApp.",
+    galleryAlt: [],
+    challenge:
+      "Turn the client's Instagram followers into qualified leads by offering a free, mobile-friendly sample of her work.",
+    solution:
+      "A page in React and strict TypeScript with a two-step funnel to the result. The Pythagorean Personal Year calculation counts the cycle from the last birthday and shows the math on screen. Each of the 9 years covers work, money, love and the pattern to break. The result can be sent by WhatsApp or email, copied or printed, and a panel exports the leads as CSV.",
+    contribution:
+      "Freelance project: funnel copy, mobile-first design, calculation logic, cycle texts and front-end development.",
+    outcomes: [
+      "A complete, responsive funnel from the first call to action to a shareable result.",
+      "Email and WhatsApp capture with Brazilian phone masking and an option for international numbers.",
+      "Next steps: store the leads and send the result automatically.",
+    ],
+  },
   "barbershop": {
     "title": "Barber Shop",
     "summary": "Barbershop booking application with its original dark and purple visual identity, Google login and PostgreSQL-backed reservations.",
