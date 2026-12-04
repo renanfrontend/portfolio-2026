@@ -15,7 +15,7 @@ export const projectsCopy: Record<string, ProjectCopy> = {
     contribution:
       "Freelance project: requirements with the client, interface design, numerology calculation rules, card content and front-end development.",
     outcomes: [
-      "A complete clickable prototype with demo data, to validate the flows with the client.",
+      "A clickable prototype published on GitHub Pages, with demo data, to validate the flows with the client.",
       "Visual identity matching her Instagram profile.",
       "Next steps: a back end with authentication, client records protected under Brazil's data protection law (LGPD) and real video calls.",
     ],
@@ -34,7 +34,7 @@ export const projectsCopy: Record<string, ProjectCopy> = {
     contribution:
       "Freelance project: funnel copy, mobile-first design, calculation logic, cycle texts and front-end development.",
     outcomes: [
-      "A complete, responsive funnel from the first call to action to a shareable result.",
+      "A complete, responsive funnel published on GitHub Pages, from the first call to action to a shareable result.",
       "Email and WhatsApp capture with Brazilian phone masking and an option for international numbers.",
       "Next steps: store the leads and send the result automatically.",
     ],

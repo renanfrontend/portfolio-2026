@@ -13,11 +13,12 @@ export const projectsBase: ProjectBase[] = [
     category: "dashboard",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Recharts"],
     kind: "professional",
-    status: "in-progress",
+    status: "live",
     featured: true,
     cover: { src: "/images/projects/nadia-plataforma.png", width: 1440, height: 900 },
     gallery: [],
     repositoryUrl: github("nadia-freitas-plataforma"),
+    liveUrl: "https://renanfrontend.github.io/nadia-freitas-plataforma/",
     createdAt: "2026-12-04",
     updatedAt: "2026-12-04",
   },
@@ -27,11 +28,12 @@ export const projectsBase: ProjectBase[] = [
     category: "web",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     kind: "professional",
-    status: "in-progress",
+    status: "live",
     featured: true,
     cover: { src: "/images/projects/nadia-ano-pessoal.png", width: 1440, height: 900 },
     gallery: [],
     repositoryUrl: github("nadia-freitas-ano-pessoal"),
+    liveUrl: "https://renanfrontend.github.io/nadia-freitas-ano-pessoal/",
     createdAt: "2026-12-04",
     updatedAt: "2026-12-04",
   },
@@ -221,4 +223,4 @@ export const projectsBase: ProjectBase[] = [
  * Ordem dos destaques na home: os melhores projetos com site no ar.
  * Projetos do GitHub com o tópico "portfolio-destaque" entram depois destes.
  */
-export const highlightOrder = ["barbershop", "xadrez-quest", "violao-quest", "visionstock-ai", "logiflow-3d", "lazuli-arcade", "upbeats-karaoke-player", "fnaf-web", "manor-escape", "gemini-beyond-prompts", "escudo-cidadao"];
+export const highlightOrder = ["barbershop", "xadrez-quest", "violao-quest", "nadia-freitas-plataforma", "nadia-freitas-ano-pessoal", "visionstock-ai", "logiflow-3d", "lazuli-arcade", "upbeats-karaoke-player", "fnaf-web", "manor-escape", "gemini-beyond-prompts", "escudo-cidadao"];
