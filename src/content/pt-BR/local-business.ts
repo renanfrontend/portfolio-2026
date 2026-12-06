@@ -227,6 +227,7 @@ export const demoStudioPage = {
   },
   demoBar: {
     label: "Página de demonstração criada por Renan Augusto",
+    labelShort: "Página de demonstração",
     cta: "Quero uma assim",
   },
   nav: { procedures: "Procedimentos", results: "Resultados", reviews: "Avaliações", location: "Localização" },

@@ -413,3 +413,8 @@
 .studio-theme :focus-visible {
   outline-color: var(--st-accent);
 }
+
+.studio-serif {
+  font-family: var(--font-studio), Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
