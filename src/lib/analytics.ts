@@ -3,6 +3,7 @@ import { acquisitionFromUrl, acquisitionSchema, publicPagePath, type Acquisition
 export const CONSENT_KEY = "portfolio-analytics-consent-v1";
 const ACQUISITION_KEY = "portfolio-acquisition-v1";
 const CONSENT_EVENT = "portfolio-consent-change";
+const READY_EVENT = "portfolio-analytics-ready";
 export type AnalyticsConsent = "granted" | "denied" | null;
 let memoryConsent: AnalyticsConsent = null;
 let configuredId: string | undefined;
@@ -75,6 +76,24 @@ export function initializeAnalytics(id: string) {
     cookie_domain: "none",
   });
   configuredId = id;
+  window.dispatchEvent(new Event(READY_EVENT));
+}
+
+/**
+ * Executa `callback` quando o Analytics estiver pronto para receber eventos (permissão dada e tag
+ * carregada), ou já, se estiver. Para eventos de visualização disparados na montagem da página.
+ * Devolve a função que cancela a espera.
+ */
+export function onAnalyticsReady(callback: () => void): () => void {
+  if (canTrack()) {
+    callback();
+    return () => {};
+  }
+  const listener = () => {
+    if (canTrack()) callback();
+  };
+  window.addEventListener(READY_EVENT, listener, { once: true });
+  return () => window.removeEventListener(READY_EVENT, listener);
 }
 
 type FunnelEvent =
@@ -88,7 +107,17 @@ type FunnelEvent =
   | "open_service_modal"
   | "submit_lead_form"
   | "begin_checkout"
-  | "purchase_success";
+  | "purchase_success"
+  // Página comercial /pacotes (negócios locais).
+  | "view_pacotes_page"
+  | "interact_demo_simulator"
+  | "select_pacote"
+  | "click_whatsapp_pacotes";
+
+/** Onde fica o botão de WhatsApp clicado em /pacotes. */
+export type PacotesCtaLocation = "hero" | "plan" | "maintenance" | "final" | "simulator" | "demo";
+/** Interação no simulador de celular: troca de aba, pergunta rápida no chat ou toque em agendar. */
+export type SimulatorAction = "tab" | "question" | "booking" | "restart";
 type EventItem = { item_id: string; item_name: string; price?: number; quantity: number };
 type EventDetails = {
   service?: string;
@@ -99,6 +128,12 @@ type EventDetails = {
   currency?: string;
   transaction_id?: string;
   items?: EventItem[];
+  /** Como o pacote será contratado: Stripe Checkout ou conversa no WhatsApp (fallback). */
+  checkout_mode?: "stripe" | "whatsapp";
+  cta_location?: PacotesCtaLocation;
+  simulator_action?: SimulatorAction;
+  /** Id fixo do código (aba ou pergunta), nunca texto digitado. */
+  simulator_target?: string;
 };
 
 function send(event: FunnelEvent, details: EventDetails, extra: Record<string, unknown> = {}) {
