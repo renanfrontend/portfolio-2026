@@ -5,6 +5,19 @@ export type PackageStatus = "available" | "limited" | "unavailable";
 
 export type PackageBadge = "popular" | "start-here" | "recurring";
 
+/**
+ * Variáveis de ambiente (somente servidor) com o Price ID do Stripe (`price_...`) de um pacote.
+ * Pacotes ligados a uma delas cobram o preço cadastrado no painel do Stripe em vez de um valor avulso.
+ */
+export const STRIPE_PRICE_ENV_KEYS = ["STRIPE_PRICE_PACOTE_ESSENCIAL", "STRIPE_PRICE_PACOTE_PRO"] as const;
+export type StripePriceEnvKey = (typeof STRIPE_PRICE_ENV_KEYS)[number];
+
+/** Price IDs configurados no ambiente, por variável. Ausente = pacote sem pagamento online. */
+export type StripePriceIds = Partial<Record<StripePriceEnvKey, string>>;
+
+/** Página onde o pacote é vendido; o Stripe volta para ela quando o pagamento é cancelado. */
+export type PackagePagePath = "/contratar" | "/pacotes";
+
 /** Texto traduzido de um pacote. */
 export type PackageCopy = {
   name: string;
@@ -33,6 +46,13 @@ export type ServicePackage = {
   cta?: "contact" | "whatsapp";
   /** Serviço relacionado em /servicos, usado para pré-selecionar o formulário de contato. */
   serviceSlug: string;
+  /**
+   * Cobra pelo Price ID do Stripe lido desta variável. Sem o Price ID configurado, o pacote
+   * não vai ao checkout: a contratação segue pelo WhatsApp (nunca cobra um valor avulso).
+   */
+  stripePriceEnv?: StripePriceEnvKey;
+  /** Página do pacote. Padrão: /contratar. */
+  pagePath?: PackagePagePath;
   copy: Record<Locale, PackageCopy>;
 };
 

@@ -20,6 +20,8 @@ export type CheckoutPayload = {
     priceFrom: boolean;
     recurring: "month" | null;
     installments: boolean;
+    /** Price ID do Stripe (price_...) quando o pacote é cobrado pelo catálogo do Stripe. */
+    stripePriceId: string | null;
   };
   customer: {
     name: string;
@@ -40,7 +42,13 @@ export function createOrderId(now: Date = new Date(), random: () => number = Mat
   return `RA-${time}-${suffix}`;
 }
 
-export function buildCheckoutPayload(input: PreHireInput, item: LocalizedPackage, now: Date = new Date(), orderId = createOrderId(now)): CheckoutPayload {
+export function buildCheckoutPayload(
+  input: PreHireInput,
+  item: LocalizedPackage,
+  now: Date = new Date(),
+  orderId = createOrderId(now),
+  stripePriceId: string | null = null,
+): CheckoutPayload {
   return {
     orderId,
     createdAt: now.toISOString(),
@@ -53,6 +61,7 @@ export function buildCheckoutPayload(input: PreHireInput, item: LocalizedPackage
       priceFrom: Boolean(item.priceFrom),
       recurring: item.pricePeriod ?? null,
       installments: Boolean(item.installments),
+      stripePriceId,
     },
     customer: { name: input.name, email: input.email, phone: toE164(input.whatsapp) },
     message: input.message,

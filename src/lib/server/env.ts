@@ -3,6 +3,8 @@ import { z } from "zod";
 
 const emptyToUndefined = (value: unknown) => (typeof value === "string" && value.trim() === "" ? undefined : value);
 
+const stripePriceId = z.preprocess(emptyToUndefined, z.string().regex(/^price_[A-Za-z0-9]+$/).optional()).catch(undefined);
+
 const serverEnvSchema = z.object({
   EMAIL_PROVIDER: z.preprocess(emptyToUndefined, z.enum(["resend", "test"]).optional()),
   RESEND_API_KEY: z.preprocess(emptyToUndefined, z.string().optional()),
@@ -17,6 +19,9 @@ const serverEnvSchema = z.object({
   /** Parcelamento no cartão (Brasil). Precisa estar liberado na conta Stripe. */
   STRIPE_CARD_INSTALLMENTS: z.preprocess(emptyToUndefined, z.enum(["true", "false"]).optional()),
   NEXT_PUBLIC_APP_URL: z.preprocess(emptyToUndefined, z.url().optional()),
+  /** Price IDs dos pacotes de /pacotes. Um valor inválido desliga só aquele pacote (segue pelo WhatsApp). */
+  STRIPE_PRICE_PACOTE_ESSENCIAL: stripePriceId,
+  STRIPE_PRICE_PACOTE_PRO: stripePriceId,
 });
 
 const DEFAULT_CONTACT_TO = "renan.gabba@gmail.com";

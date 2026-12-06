@@ -22,6 +22,30 @@ oferece o WhatsApp. Cancelar no Stripe volta para `/[locale]/contratar?cancelado
 | Suporte Mensal | Assinatura mensal (`mode: subscription`): só cartão |
 | Setup / MVP | Sem checkout: conversa pelo WhatsApp (escopo varia) |
 
+### Pacotes para negócios locais (`/[locale]/pacotes`)
+
+| Pacote | Cobrança |
+| --- | --- |
+| Pacote Essencial (R$ 497) | Avulsa pelo Price ID `STRIPE_PRICE_PACOTE_ESSENCIAL`: cartão, Pix, boleto |
+| Pacote Pro + Triagem IA WhatsApp (R$ 697) | Avulsa pelo Price ID `STRIPE_PRICE_PACOTE_PRO`: cartão, Pix, boleto |
+| Manutenção gerenciada (R$ 79/mês) | Sem checkout: combinada pelo WhatsApp depois da entrega |
+
+- Catálogo em `src/content/local-business-packages.ts`, fora de `/contratar`, mas aceito pela mesma
+  `POST /api/pre-contratacao` (`getCheckoutPackages`).
+- Diferente dos demais, esses pacotes cobram pelo **Price ID do Stripe** (`line_items[].price`), não
+  por `price_data`. O `price` do catálogo precisa bater com o valor do Price no painel: ele aparece na
+  página, no e-mail e no GA4.
+- **Fallback**: sem `STRIPE_SECRET_KEY` ou sem o Price ID do pacote, a página renderiza o botão como
+  link do WhatsApp com o pacote e o valor na mensagem (nenhum link quebrado). O servidor aplica a mesma
+  regra (`canCheckoutOnline`): um pedido de pacote sem Price ID nunca vira cobrança avulsa.
+- Cancelar no Stripe volta para `/[locale]/pacotes?cancelado=1`; o sucesso usa a mesma
+  `/[locale]/contratar/sucesso`.
+- A página é pré-renderizada no build: depois de configurar os Price IDs na Vercel, faça um novo deploy.
+
+Configuração: Stripe → **Catálogo de produtos → Adicionar produto** → "Pacote Essencial", preço
+**único** de R$ 497,00 (repita para o Pro com R$ 697,00) → copie o `price_...` de cada um para
+`STRIPE_PRICE_PACOTE_ESSENCIAL` e `STRIPE_PRICE_PACOTE_PRO` (`.env.local` e Vercel).
+
 ## Decisões
 
 - **Checkout hospedado, sem `@stripe/stripe-js`**: o servidor devolve `session.url` e o navegador

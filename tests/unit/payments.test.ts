@@ -1,13 +1,15 @@
 import Stripe from "stripe";
 import { describe, expect, it } from "vitest";
 import { buildCheckoutPayload } from "@/features/packages/checkout";
-import { getPackages } from "@/features/packages/packages";
+import { getCheckoutPackages, getLocalBusinessPackages, getPackages } from "@/features/packages/packages";
 import { createMemoryOrderStore } from "@/features/packages/server/order-store";
 import {
   buildCheckoutSessionParams,
+  canCheckoutOnline,
   CHECKOUT_BRANDING,
   checkoutUrls,
   createStripeGateway,
+  getStripePriceIds,
   isCheckoutSessionId,
   orderFromSession,
   type PaymentGateway,
@@ -26,7 +28,7 @@ const input = {
   message: "Quero melhorar a performance do meu site.",
   locale: "pt-BR" as const,
 };
-const pkg = (id: string) => getPackages("pt-BR").find((item) => item.id === id)!;
+const pkg = (id: string) => getCheckoutPackages("pt-BR").find((item) => item.id === id)!;
 const order = (id = "diagnostico-tecnico") => buildCheckoutPayload({ ...input, packageId: id }, pkg(id), new Date("2026-10-07T12:00:00Z"), "RA-TESTE1-ABC");
 const urls = checkoutUrls("https://www.renanaugusto.com.br/", "pt-BR", "RA-TESTE1-ABC");
 
@@ -72,10 +74,51 @@ describe("sessão do Stripe Checkout", () => {
     expect(plain.branding_settings).toBeUndefined();
   });
 
+  it("cobra pelo Price ID do Stripe quando o pacote usa o catálogo e volta para /pacotes ao cancelar", () => {
+    const local = buildCheckoutPayload({ ...input, packageId: "pacote-pro" }, pkg("pacote-pro"), new Date(), "RA-TESTE2-XYZ", "price_1ProTeste");
+    const params = buildCheckoutSessionParams(local, checkoutUrls("https://www.renanaugusto.com.br", "pt-BR", "RA-TESTE2-XYZ", "/pacotes"));
+    expect(params.mode).toBe("payment");
+    expect(params.line_items).toEqual([{ quantity: 1, price: "price_1ProTeste" }]);
+    expect(params.allowed_payment_method_types).toEqual(["card", "pix", "boleto"]);
+    expect(params.metadata).toMatchObject({ package_id: "pacote-pro", order_id: "RA-TESTE2-XYZ" });
+    expect(params.cancel_url).toBe("https://www.renanaugusto.com.br/pt-BR/pacotes?cancelado=1");
+    expect(params.success_url).toContain("/pt-BR/contratar/sucesso?session_id=");
+  });
+
   it("aceita só ids de sessão no formato do Stripe", () => {
     expect(isCheckoutSessionId("cs_test_a1B2c3D4e5F6g7")).toBe(true);
     expect(isCheckoutSessionId("cs_test_../../x")).toBe(false);
     expect(isCheckoutSessionId("pi_123")).toBe(false);
+  });
+});
+
+describe("pacotes para negócios locais", () => {
+  it("custam R$ 497 e R$ 697, pagamento único, e ficam fora da página /contratar", () => {
+    const local = getLocalBusinessPackages("pt-BR");
+    expect(local.map((item) => [item.id, item.price, item.pricePeriod ?? null])).toEqual([
+      ["pacote-essencial", 497, null],
+      ["pacote-pro", 697, null],
+    ]);
+    expect(local.every((item) => item.stripePriceEnv && item.pagePath === "/pacotes")).toBe(true);
+    expect(getPackages("pt-BR").map((item) => item.id)).not.toContain("pacote-essencial");
+    expect(getPackages("pt-BR").map((item) => item.id)).not.toContain("pacote-pro");
+  });
+
+  it("só libera o checkout com a chave secreta e o Price ID do pacote", () => {
+    const essencial = pkg("pacote-essencial");
+    const env = { STRIPE_SECRET_KEY: "sk_test_x" };
+    expect(canCheckoutOnline(essencial, env, {})).toBe(false);
+    expect(canCheckoutOnline(essencial, env, { STRIPE_PRICE_PACOTE_PRO: "price_1Pro" })).toBe(false);
+    expect(canCheckoutOnline(essencial, env, { STRIPE_PRICE_PACOTE_ESSENCIAL: "price_1Ess" })).toBe(true);
+    expect(canCheckoutOnline(essencial, {}, { STRIPE_PRICE_PACOTE_ESSENCIAL: "price_1Ess" })).toBe(false);
+    // Pacotes de /contratar continuam com o valor do servidor, sem Price ID.
+    expect(canCheckoutOnline(pkg("diagnostico-tecnico"), env, {})).toBe(true);
+    expect(canCheckoutOnline(pkg("setup-mvp"), env, {})).toBe(false);
+  });
+
+  it("lê só os Price IDs presentes no ambiente", () => {
+    const env = { contactTo: "x@example.com", STRIPE_PRICE_PACOTE_PRO: "price_1Pro" };
+    expect(getStripePriceIds(env)).toEqual({ STRIPE_PRICE_PACOTE_PRO: "price_1Pro" });
   });
 });
 
@@ -172,6 +215,39 @@ describe("pré-contratação com pagamento", () => {
     expect(result.status).toBe(200);
     expect(result.body.ok && result.body.checkoutUrl).toBeNull();
     expect(d.email!.outbox[0].text).toContain("FALHOU");
+  });
+
+  it("pacote local sem Price ID não abre o checkout: registra o pedido e segue pelo WhatsApp", async () => {
+    const gateway = fakeGateway("ok");
+    const d = deps(gateway);
+    const result = await submitPreHire({ ...body, packageId: "pacote-essencial" }, "ip", d);
+    expect(result.status).toBe(200);
+    expect(result.body.ok && result.body.checkoutUrl).toBeNull();
+    expect(gateway.calls).toBe(0);
+    expect(d.email!.outbox[0].subject).toContain("Pacote Essencial");
+    expect(d.email!.outbox[0].text).toContain("STRIPE_PRICE_PACOTE_ESSENCIAL não configurado");
+  });
+
+  it("pacote local com Price ID vai ao Stripe com o preço do catálogo", async () => {
+    const received: Parameters<PaymentGateway["createCheckout"]>[] = [];
+    const gateway: PaymentGateway = {
+      name: "fake",
+      async createCheckout(...args) {
+        received.push(args);
+        return { id: "cs_test_local123456", url: "https://checkout.stripe.com/c/pay/cs_test_local123456" };
+      },
+      async retrieveOrder() {
+        return null;
+      },
+    };
+    const result = await submitPreHire({ ...body, packageId: "pacote-pro" }, "ip", {
+      ...deps(gateway),
+      stripePrices: { STRIPE_PRICE_PACOTE_PRO: "price_1ProTeste" },
+    });
+    expect(result.body.ok && result.body.checkoutUrl).toMatch(/^https:\/\/checkout\.stripe\.com\//);
+    const [checkout, returnUrls] = received[0];
+    expect(checkout.package).toMatchObject({ id: "pacote-pro", amountInCents: 69700, stripePriceId: "price_1ProTeste" });
+    expect(returnUrls.cancel).toBe("https://example.com/pt-BR/pacotes?cancelado=1");
   });
 
   it("segue para o pagamento mesmo sem e-mail, mas sem nenhum dos dois responde 503", async () => {
