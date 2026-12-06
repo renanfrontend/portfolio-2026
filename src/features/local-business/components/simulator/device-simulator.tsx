@@ -84,12 +84,12 @@ export function DeviceSimulator<TStep extends string>({ studio, script, copy }: 
               tabIndex={active ? 0 : -1}
               onClick={() => select(value)}
               className={cn(
-                "flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-full px-2 text-xs font-semibold transition-colors sm:text-[0.8rem]",
+                "flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-full px-2 py-1.5 text-center text-xs font-semibold leading-tight transition-colors sm:text-[0.8rem]",
                 active ? "bg-accent text-accent-fg shadow-[0_6px_20px_-10px_var(--accent)]" : "text-fg-muted hover:text-fg",
               )}
             >
               <Icon width={15} height={15} className="shrink-0" />
-              <span className="truncate">{copy.tabs[value]}</span>
+              <span>{copy.tabs[value]}</span>
             </button>
           );
         })}

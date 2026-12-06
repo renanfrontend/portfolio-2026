@@ -317,7 +317,8 @@
       "default": "Hi Renan! I found your portfolio (renanaugusto.com.br). My name is [your name] and I would like to talk about: [project, quote or job opening]",
       "service": "Hi Renan! I saw your *{service}* service on your website and would like a quote. My name is [your name], from [company]. What I need: [short description]",
       "project": "Hi Renan! I saw the *{project}* project in your portfolio and would like to talk about something similar. My name is [your name], from [company]. The idea is: [short description]",
-      "about": "Hi Renan! I saw your profile at renanaugusto.com.br and would like to talk about a frontend opportunity. I am [your name], from [company]. The role is: [title and work model]"
+      "about": "Hi Renan! I saw your profile at renanaugusto.com.br and would like to talk about a frontend opportunity. I am [your name], from [company]. The role is: [title and work model]",
+      "packages": "Hi Renan! I saw the website + WhatsApp packages for local businesses and have a question. My business is: [name and segment]"
     }
   },
   "privacy": {

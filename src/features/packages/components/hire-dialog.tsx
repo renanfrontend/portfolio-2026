@@ -374,13 +374,20 @@ export function HireDialogProvider({
   );
 }
 
-type HireButtonProps = { packageId: string; href: string; className: string; children: ReactNode };
+type HireButtonProps = {
+  packageId: string;
+  href: string;
+  className: string;
+  /** Chamado quando o modal abre (ex.: evento de seleção do pacote no GA4). */
+  onOpen?: () => void;
+  children: ReactNode;
+};
 
 /**
  * Botão "Contratar Serviço": abre o modal. Sem JavaScript (ou fora do provider),
  * funciona como link para o formulário de contato.
  */
-export function HireButton({ packageId, href, className, children }: HireButtonProps) {
+export function HireButton({ packageId, href, className, onOpen, children }: HireButtonProps) {
   const open = use(HireDialogContext);
   return (
     <Link
@@ -390,6 +397,7 @@ export function HireButton({ packageId, href, className, children }: HireButtonP
       onClick={(event) => {
         if (!open || event.metaKey || event.ctrlKey || event.shiftKey) return;
         event.preventDefault();
+        onOpen?.();
         open(packageId);
       }}
     >

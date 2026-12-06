@@ -14,18 +14,25 @@ export const localBusinessPage = {
   breadcrumb: "Pacotes para negócios locais",
   hero: {
     badge: "Para studios de estética, salões e comércio local · Guarulhos e SP",
-    title: "Seu negócio com site profissional e WhatsApp que responde sozinho, no ar em 48 horas",
+    title: "Seu negócio com site profissional e WhatsApp que responde sozinho,",
+    titleHighlight: "no ar em 48 horas",
     lead:
       "Uma página bonita no celular, com seus serviços e preços, e um assistente com IA que responde as perguntas repetidas e te entrega o cliente pronto para agendar.",
     primaryCta: "Ver planos e preços",
     secondaryCta: "Testar o simulador",
     trust: ["Pagamento único", "Nota fiscal (NFS-e)", "Pix ou cartão"],
+    statsLabel: "Resumo da oferta",
+    stats: [
+      { value: "48h", label: "para a sua página entrar no ar" },
+      { value: "{price}", label: "pagamento único, sem mensalidade" },
+      { value: "24h", label: "IA respondendo no WhatsApp" },
+    ],
   },
   simulator: {
     eyebrow: "simulador",
     title: "Veja como o seu cliente vai usar",
     description:
-      "Toque no celular ao lado: navegue pela página de um studio de exemplo ou converse com a triagem por IA, do jeito que o seu cliente faria.",
+      "Toque no celular: navegue pela página de um studio de exemplo ou converse com a triagem por IA, do jeito que o seu cliente faria.",
     points: [
       "Procedimentos, preços e duração visíveis antes da conversa",
       "Botão de agendar abre o WhatsApp com a mensagem pronta",
@@ -98,7 +105,7 @@ export const localBusinessPage = {
     description: "Pagamento único, sem mensalidade obrigatória. Você aprova o texto antes de publicar.",
     oneTime: "pagamento único",
     deliverables: "O que está incluído",
-    deadline: "Entrega",
+    deadline: "Entrega em {deadline}",
     deadlineNote: "após o envio das informações",
     installments: "Pix, boleto ou cartão (com parcelamento)",
     badge: "Mais escolhido",
