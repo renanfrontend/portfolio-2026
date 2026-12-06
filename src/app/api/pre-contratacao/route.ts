@@ -1,4 +1,4 @@
-import { getPaymentGateway } from "@/features/packages/server/payments";
+import { getPaymentGateway, getStripePriceIds } from "@/features/packages/server/payments";
 import { submitPreHire } from "@/features/packages/server/submit-pre-hire";
 import { getEmailAdapter } from "@/lib/server/email";
 import { getServerEnv } from "@/lib/server/env";
@@ -23,6 +23,7 @@ export async function POST(request: Request) {
     limiter: getRateLimiter(env),
     to: env.contactTo,
     payments: getPaymentGateway(env),
+    stripePrices: getStripePriceIds(env),
     appUrl: env.NEXT_PUBLIC_APP_URL ?? new URL(request.url).origin,
     leads: getLeadAdapter(),
   });

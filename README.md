@@ -17,6 +17,7 @@ Site profissional de Renan Augusto dos Santos, desenvolvedor frontend sênior: a
 | **Projetos** | Estudos de caso com filtros por categoria, mais todos os repositórios públicos do GitHub, que entram sozinhos (os com `portfolio-destaque` entram na ordem de destaque; `portfolio-ocultar` esconde um repositório). |
 | **Serviços** | Consultoria frontend e páginas por serviço, com perguntas frequentes. |
 | **Contratar** | Pacotes com preço, parcelamento e prazo. O modal de pré-contratação valida os dados, aplica a máscara de telefone e leva ao **Stripe Checkout** (cartão, Pix e boleto); sem pagamento online, o pedido segue por e-mail e WhatsApp. |
+| **Pacotes** (`/pacotes`, só pt-BR) | Oferta fechada para studios de estética e comércio local: simulador de celular (página do studio e triagem por IA no WhatsApp), planos de R$ 497 e R$ 697 com Stripe pelo Price ID ou WhatsApp como alternativa, FAQ e CTA. `/pacotes/demo-studio` é uma página de studio fictício (noindex) para enviar na prospecção. |
 | **Contato** | Formulário com envio por e-mail, limite de requisições e proteção contra robôs, além do WhatsApp. |
 | **Privacidade** | Política conforme a LGPD, incluindo o uso do Google Analytics com permissão. |
 

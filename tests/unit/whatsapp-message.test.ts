@@ -6,6 +6,7 @@ const templates = {
   service: "serviço *{service}*",
   project: "projeto *{project}*",
   about: "vaga",
+  packages: "pacotes",
 };
 const context = { services: { "automacao-ia": "Automação com IA" }, projects: { "visionstock-ai": "VisionStock" } };
 
@@ -17,6 +18,11 @@ describe("mensagem do WhatsApp por página", () => {
 
   it("usa a mensagem de vaga na página Sobre", () => {
     expect(whatsappMessageFor("/pt-BR/sobre", templates, context)).toBe("vaga");
+  });
+
+  it("usa a mensagem de pacotes para negócios locais em /pacotes e na demonstração", () => {
+    expect(whatsappMessageFor("/pt-BR/pacotes", templates, context)).toBe("pacotes");
+    expect(whatsappMessageFor("/pt-BR/pacotes/demo-studio", templates, context)).toBe("pacotes");
   });
 
   it("cai na mensagem geral nos demais casos", () => {

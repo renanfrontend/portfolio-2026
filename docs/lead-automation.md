@@ -24,6 +24,10 @@ O código prepara medição GA4 com consentimento, identificação de pedidos po
 | `submit_lead_form` | Pré-contratação aceita pelo servidor (pacote e valor) |
 | `begin_checkout` | Antes de ir ao Stripe (número do pedido, valor); espera até 600 ms e segue |
 | `purchase_success` | Página de confirmação com pagamento confirmado, uma vez por pedido |
+| `view_pacotes_page` | `/pacotes` aberta, assim que a tag estiver pronta (uma vez por visita à página) |
+| `interact_demo_simulator` | Simulador de `/pacotes`: troca de aba, pergunta rápida no chat, agendar ou reiniciar (`simulator_action`, `simulator_target`: ids fixos do código) |
+| `select_pacote` | Botão de contratar em `/pacotes` (`package_id`, `value`, `checkout_mode`: `stripe` abre o modal, `whatsapp` é o fallback sem Price ID) |
+| `click_whatsapp_pacotes` | Botão de WhatsApp em `/pacotes` (`cta_location`: hero, plan, maintenance, final, simulator, demo); o `whatsapp_click` global continua sendo enviado |
 
 Para o funil de contratação ([payments.md](payments.md)), marcar também `submit_lead_form` (pedido de
 pacote recebido) e `purchase_success` (venda) como eventos principais. Nenhum desses eventos leva nome,

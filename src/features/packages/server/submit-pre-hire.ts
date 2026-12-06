@@ -3,8 +3,9 @@ import { EmailProviderError, type EmailAdapter } from "@/lib/server/email";
 import { createLead, type LeadAdapter } from "@/lib/server/leads";
 import type { RateLimiter } from "@/lib/server/rate-limit";
 import { buildCheckoutPayload, type CheckoutPayload } from "../checkout";
-import { formatPrice, getPackages } from "../packages";
+import { formatPrice, getCheckoutPackages } from "../packages";
 import { createPreHireSchema, toPreHireErrors, type PreHireFieldErrors } from "../schemas/pre-hire-schema";
+import type { StripePriceIds } from "../types";
 import { checkoutUrls, type PaymentGateway } from "./payments";
 
 export type PreHireResponse =
@@ -21,6 +22,8 @@ type Deps = {
   payments: PaymentGateway | null;
   /** Origem pública para as URLs de retorno do Stripe, ex.: https://www.renanaugusto.com.br */
   appUrl: string;
+  /** Price IDs do Stripe (STRIPE_PRICE_*) para os pacotes cobrados pelo catálogo do Stripe. */
+  stripePrices?: StripePriceIds;
   /** CRM/n8n da gestão de tráfego (LEADS_WEBHOOK_URL); null quando não configurado. */
   leads?: LeadAdapter | null;
   now?: Date;
@@ -40,7 +43,7 @@ export async function submitPreHire(payload: unknown, clientKey: string, deps: D
 
   // Os textos do pedido seguem o idioma da página; o aviso ao Renan sai em português.
   const locale = (payload as { locale?: string } | null)?.locale === "en" ? "en" : "pt-BR";
-  const packages = getPackages(locale);
+  const packages = getCheckoutPackages(locale);
   const parsed = createPreHireSchema(packages.map((item) => item.id)).safeParse(payload);
   if (!parsed.success) return { status: 400, body: { ok: false, error: "validation", fieldErrors: toPreHireErrors(parsed.error) } };
 
@@ -48,15 +51,20 @@ export async function submitPreHire(payload: unknown, clientKey: string, deps: D
   if (!item || item.status === "unavailable") return { status: 400, body: { ok: false, error: "validation", fieldErrors: {} } };
   if (!deps.email && !deps.payments) return { status: 503, body: { ok: false, error: "unavailable" } };
 
-  const checkout = buildCheckoutPayload({ ...parsed.data, locale }, item, deps.now);
+  // Pacotes do catálogo do Stripe só vão ao checkout com o Price ID configurado; nunca viram cobrança avulsa.
+  const stripePriceId = item.stripePriceEnv ? (deps.stripePrices?.[item.stripePriceEnv] ?? null) : null;
+  const missingPriceId = Boolean(item.stripePriceEnv) && !stripePriceId;
+  const checkout = buildCheckoutPayload({ ...parsed.data, locale }, item, deps.now, undefined, stripePriceId);
   const { acquisition } = parsed.data;
 
   // Pacotes sob consulta ou de conversa (MVP) não têm cobrança direta.
   let checkoutUrl: string | null = null;
-  let paymentNote = "Pagamento online: não configurado. Enviar o link de pagamento ou a proposta.";
-  if (deps.payments && checkout.package.amountInCents !== null && item.cta !== "whatsapp") {
+  let paymentNote = missingPriceId
+    ? `Pagamento online: ${item.stripePriceEnv} não configurado. Enviar o link de pagamento pelo WhatsApp.`
+    : "Pagamento online: não configurado. Enviar o link de pagamento ou a proposta.";
+  if (deps.payments && checkout.package.amountInCents !== null && item.cta !== "whatsapp" && !missingPriceId) {
     try {
-      const session = await deps.payments.createCheckout(checkout, checkoutUrls(deps.appUrl, locale, checkout.orderId));
+      const session = await deps.payments.createCheckout(checkout, checkoutUrls(deps.appUrl, locale, checkout.orderId, item.pagePath));
       checkoutUrl = session.url;
       paymentNote = `Pagamento online: cliente enviado ao Stripe Checkout (sessão ${session.id}). O webhook avisa quando o pagamento for confirmado.`;
     } catch (error) {
@@ -102,7 +110,7 @@ export async function submitPreHire(payload: unknown, clientKey: string, deps: D
     await sendLead();
     return { status: 200, body: { ok: true, checkout, checkoutUrl } };
   }
-  const ptName = getPackages("pt-BR").find((candidate) => candidate.id === item.id)?.name ?? item.name;
+  const ptName = getCheckoutPackages("pt-BR").find((candidate) => candidate.id === item.id)?.name ?? item.name;
   const price = formatPrice(item.price, "pt-BR");
 
   try {

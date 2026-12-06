@@ -5,12 +5,21 @@ import { defaultLocale, isLocale } from "@/i18n/config";
 import { fetchShowcaseReposOrNull } from "@/lib/github-showcase";
 import { resolveShortLink } from "@/lib/short-links";
 
-const localizedSections = new Set(["sobre", "projetos", "servicos", "contratar", "contato", "privacidade"]);
+const localizedSections = new Set(["sobre", "projetos", "servicos", "contratar", "pacotes", "contato", "privacidade"]);
+
+/**
+ * Seções que só existem em português (oferta para negócios locais). Em outro idioma, a página
+ * principal leva à página equivalente (/contratar) e as demais à versão em português.
+ */
+const portugueseOnly: Record<string, { fallbackSection: string }> = {
+  pacotes: { fallbackSection: "contratar" },
+};
 
 /** Slugs são estáveis entre idiomas, então a lista do pt-BR vale para todos. */
 const knownSlugs: Record<string, Set<string>> = {
   projetos: new Set(projectsBase.map((project) => project.slug)),
   servicos: new Set(services.map((service) => service.slug)),
+  pacotes: new Set(["demo-studio"]),
 };
 
 /** Projetos vindos do GitHub, guardados por 1 hora nesta instância. null = GitHub indisponível. */
@@ -24,6 +33,9 @@ async function getGithubSlugs(): Promise<Set<string> | null> {
   githubSlugs = { slugs, expires: Date.now() + (slugs ? 60 : 5) * 60_000 };
   return slugs;
 }
+
+/** Último segmento das imagens geradas por arquivo (opengraph-image.tsx), com ou sem o sufixo de build. */
+const METADATA_IMAGE = /\/(opengraph|twitter)-image(-[a-z0-9]+)?$/;
 
 /** Caminho sem rota correspondente: o roteador responde 404 antes de qualquer streaming. */
 const NOT_FOUND_PATH = "/_nao-encontrado";
@@ -43,6 +55,9 @@ export async function proxy(request: NextRequest) {
 
   const [, first = "", section, slug, ...rest] = pathname.split("/");
 
+  // Imagens de compartilhamento geradas pelo Next (opengraph-image.tsx) não são slugs: o roteador decide.
+  if (METADATA_IMAGE.test(pathname)) return NextResponse.next();
+
   if (!isLocale(first)) {
     if (pathname === "/" || localizedSections.has(first)) {
       const url = request.nextUrl.clone();
@@ -50,6 +65,13 @@ export async function proxy(request: NextRequest) {
       return NextResponse.redirect(url);
     }
     return NextResponse.next();
+  }
+
+  const ptOnly = section ? portugueseOnly[section] : undefined;
+  if (ptOnly && first !== defaultLocale) {
+    const url = request.nextUrl.clone();
+    url.pathname = slug ? `/${defaultLocale}/${section}/${[slug, ...rest].join("/")}` : `/${first}/${ptOnly.fallbackSection}`;
+    return NextResponse.redirect(url);
   }
 
   const slugs = section ? knownSlugs[section] : undefined;

@@ -17,6 +17,8 @@ describe("acquisition privacy boundaries", () => {
     // Páginas de contratação contam como páginas próprias, não como a página inicial.
     expect(publicPagePath("/pt-BR/contratar")).toBe("/pt-BR/contratar");
     expect(publicPagePath("/pt-BR/contratar/sucesso?session_id=cs_test_x")).toBe("/pt-BR/contratar/sucesso");
+    expect(publicPagePath("/pt-BR/pacotes?utm_source=whatsapp")).toBe("/pt-BR/pacotes");
+    expect(publicPagePath("/pt-BR/pacotes/demo-studio")).toBe("/pt-BR/pacotes/demo-studio");
   });
   it("invalid attribution cannot prevent a valid enquiry", () => {
     const result = createContactSchema(["automacao-ia"]).safeParse({

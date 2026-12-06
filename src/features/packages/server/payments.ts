@@ -3,6 +3,7 @@ import Stripe from "stripe";
 import { PRODUCTION_URL } from "@/config/site";
 import type { ServerEnv } from "@/lib/server/env";
 import type { CheckoutPayload } from "../checkout";
+import { STRIPE_PRICE_ENV_KEYS, type PackagePagePath, type StripePriceIds } from "../types";
 
 /** Situação do pagamento de um pedido. Pix e boleto ficam "pending" até a compensação. */
 export type OrderStatus = "paid" | "pending" | "failed";
@@ -84,15 +85,18 @@ export function buildCheckoutSessionParams(
     customer_email: checkout.customer.email,
     client_reference_id: checkout.orderId,
     line_items: [
-      {
-        quantity: 1,
-        price_data: {
-          currency: "brl",
-          unit_amount: item.amountInCents,
-          product_data: { name: item.name, metadata: { package_id: item.id } },
-          ...(recurring ? { recurring: { interval: "month" as const } } : {}),
-        },
-      },
+      // Com Price ID, o produto e o valor vêm do catálogo do Stripe; sem ele, o valor do servidor vira um preço avulso.
+      item.stripePriceId
+        ? { quantity: 1, price: item.stripePriceId }
+        : {
+            quantity: 1,
+            price_data: {
+              currency: "brl",
+              unit_amount: item.amountInCents,
+              product_data: { name: item.name, metadata: { package_id: item.id } },
+              ...(recurring ? { recurring: { interval: "month" as const } } : {}),
+            },
+          },
     ],
     ...(options.branding === false ? {} : { branding_settings: CHECKOUT_BRANDING }),
     allowed_payment_method_types: paymentMethods as Stripe.Checkout.SessionCreateParams.AllowedPaymentMethodType[],
@@ -177,6 +181,29 @@ export function createStripeGateway(sessions: StripeCheckoutClient, options: Che
   };
 }
 
+/** Price IDs do Stripe configurados no ambiente (STRIPE_PRICE_*), só os válidos. */
+export function getStripePriceIds(env: ServerEnv): StripePriceIds {
+  const ids: StripePriceIds = {};
+  for (const key of STRIPE_PRICE_ENV_KEYS) {
+    const value = env[key];
+    if (value) ids[key] = value;
+  }
+  return ids;
+}
+
+/**
+ * Diz se um pacote pode ir direto ao Stripe Checkout com o ambiente atual: chave secreta presente,
+ * preço definido, sem CTA de conversa e, para pacotes do catálogo do Stripe, com o Price ID configurado.
+ */
+export function canCheckoutOnline(
+  item: { price: number | null; cta?: "contact" | "whatsapp"; stripePriceEnv?: keyof StripePriceIds },
+  env: Pick<ServerEnv, "STRIPE_SECRET_KEY">,
+  priceIds: StripePriceIds,
+): boolean {
+  if (!env.STRIPE_SECRET_KEY || item.price === null || item.cta === "whatsapp") return false;
+  return item.stripePriceEnv ? Boolean(priceIds[item.stripePriceEnv]) : true;
+}
+
 /** Gateway configurado ou `null` quando o Stripe não está ligado (o modal cai no WhatsApp). */
 export function getPaymentGateway(env: ServerEnv): PaymentGateway | null {
   if (!env.STRIPE_SECRET_KEY) return null;
@@ -192,11 +219,12 @@ export function getPaymentGateway(env: ServerEnv): PaymentGateway | null {
  * Endereço público usado nas URLs de retorno do Stripe. NEXT_PUBLIC_APP_URL tem prioridade;
  * sem ela, usa a origem da própria requisição (útil em desenvolvimento e nas prévias da Vercel).
  */
-export function checkoutUrls(appUrl: string, locale: string, orderId: string): CheckoutUrls {
+export function checkoutUrls(appUrl: string, locale: string, orderId: string, pagePath: PackagePagePath = "/contratar"): CheckoutUrls {
   const base = appUrl.replace(/\/+$/, "");
   return {
     // {CHECKOUT_SESSION_ID} é substituído pelo próprio Stripe.
     success: `${base}/${locale}/contratar/sucesso?session_id={CHECKOUT_SESSION_ID}&order_id=${encodeURIComponent(orderId)}`,
-    cancel: `${base}/${locale}/contratar?cancelado=1`,
+    // Cancelar volta para a página onde o pacote foi escolhido (/contratar ou /pacotes).
+    cancel: `${base}/${locale}${pagePath}?cancelado=1`,
   };
 }

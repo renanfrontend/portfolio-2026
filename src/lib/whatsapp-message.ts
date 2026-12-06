@@ -3,6 +3,8 @@ export type WhatsappTemplates = {
   service: string;
   project: string;
   about: string;
+  /** Página de pacotes para negócios locais (/pacotes). */
+  packages: string;
 };
 
 export type WhatsappContext = {
@@ -25,5 +27,6 @@ export function whatsappMessageFor(pathname: string | null, templates: WhatsappT
     return templates.project.replace("{project}", context.projects[slug]);
   }
   if (section === "sobre") return templates.about;
+  if (section === "pacotes") return templates.packages;
   return templates.default;
 }

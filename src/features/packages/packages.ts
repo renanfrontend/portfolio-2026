@@ -1,3 +1,4 @@
+import { localBusinessPackages } from "@/content/local-business-packages";
 import { servicePackages } from "@/content/packages";
 import type { Locale } from "@/i18n/config";
 import type { LocalizedPackage, ServicePackage } from "./types";
@@ -9,6 +10,16 @@ export function localizePackage(item: ServicePackage, locale: Locale): Localized
 
 export function getPackages(locale: Locale): LocalizedPackage[] {
   return servicePackages.map((item) => localizePackage(item, locale));
+}
+
+/** Pacotes fechados para negócios locais, vendidos em /pacotes. */
+export function getLocalBusinessPackages(locale: Locale): LocalizedPackage[] {
+  return localBusinessPackages.map((item) => localizePackage(item, locale));
+}
+
+/** Todos os pacotes que podem ser contratados pelo modal (/contratar e /pacotes): a pré-contratação valida contra esta lista. */
+export function getCheckoutPackages(locale: Locale): LocalizedPackage[] {
+  return [...getPackages(locale), ...getLocalBusinessPackages(locale)];
 }
 
 export function getPackageIds(): string[] {
