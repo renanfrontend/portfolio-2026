@@ -43,7 +43,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/pacotes"
     title: meta.title,
     description: meta.description,
     availableLocales: [PAGE_LOCALE],
-    image: { url: `/${locale}${PATH}/opengraph-image`, width: 1200, height: 630, alt: meta.ogAlt },
+    // ./opengraph-image.tsx: o Next injeta a URL com o hash do build.
+    image: "file",
   });
 }
 

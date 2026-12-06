@@ -12,8 +12,11 @@ type PageMetadataInput = {
   description: string;
   /** Quando verdadeiro, o título não recebe o sufixo do template. */
   absoluteTitle?: boolean;
-  /** Imagem de compartilhamento; sem ela, usa a imagem padrão do idioma. */
-  image?: ShareImage;
+  /**
+   * Imagem de compartilhamento; sem ela, usa a imagem padrão do idioma.
+   * "file": a rota tem o próprio opengraph-image.tsx; a imagem fica fora daqui para o Next usar a do arquivo.
+   */
+  image?: ShareImage | "file";
   /** "article" para estudos de caso; "profile" para a página Sobre. */
   type?: "website" | "article" | "profile";
   /** Idiomas em que a página existe (alternates e og:locale:alternate). Padrão: todos. */
@@ -45,7 +48,7 @@ export function buildPageMetadata({
   );
   languages["x-default"] = absoluteUrl(`/${availableLocales.includes("pt-BR") ? "pt-BR" : availableLocales[0]}${path}`);
   // Definir openGraph na página substitui o da imagem automática, então a imagem vai explícita.
-  const share = image ? { ...image, url: absoluteUrl(image.url) } : defaultShareImage(locale, title);
+  const share = image === "file" ? null : image ? { ...image, url: absoluteUrl(image.url) } : defaultShareImage(locale, title);
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -62,13 +65,13 @@ export function buildPageMetadata({
       url: absoluteUrl(`/${locale}${path}`),
       title,
       description,
-      images: [share],
+      ...(share ? { images: [share] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [share.url],
+      ...(share ? { images: [share.url] } : {}),
     },
   };
 }
