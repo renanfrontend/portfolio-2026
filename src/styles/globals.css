@@ -293,3 +293,123 @@
     opacity: 0;
   }
 }
+
+/* ── /pacotes: simulador de celular e micro-interações ─────────────────────── */
+@layer components {
+  /* Tela do celular rola sem barra visível (como no aparelho), mantendo a rolagem por toque e teclado. */
+  .phone-scroll {
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+  }
+
+  .phone-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Papel de parede do WhatsApp: pontos discretos sobre bege. */
+  .chat-wallpaper {
+    background-color: #efe7de;
+    background-image: radial-gradient(rgb(0 0 0 / 0.045) 1px, transparent 1.4px);
+    background-size: 14px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-bubble-in {
+    animation: bubble-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .animate-panel-in {
+    animation: panel-in 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .animate-sheet-in {
+    animation: sheet-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .animate-float {
+    animation: float 7s ease-in-out infinite;
+  }
+
+  .typing-dot {
+    animation: typing-dot 1.2s ease-in-out infinite;
+  }
+
+  .typing-dot:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .typing-dot:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/*
+ * Studio de demonstração (/pacotes/demo-studio): paleta própria, clara e elegante, independente
+ * do tema do portfólio. Textos usam --st-ink/--st-muted (contraste AA sobre --st-bg);
+ * --st-rose e --st-gold são só decorativos. Botões usam --st-accent com texto branco (AAA).
+ */
+.studio-theme {
+  color-scheme: light;
+  --st-bg: #fbf7f4;
+  --st-surface: #ffffff;
+  --st-soft: #f5ebe6;
+  --st-border: #eadcd5;
+  --st-ink: #2b1d1a;
+  --st-muted: #6b5752;
+  --st-accent: #8f4258;
+  --st-accent-hover: #7a3549;
+  --st-rose: #c98a9b;
+  --st-gold: #b08d57;
+  --st-gold-text: #7d5f31;
+  background: var(--st-bg);
+  color: var(--st-ink);
+}
+
+.studio-theme ::selection {
+  background: var(--st-accent);
+  color: #fff;
+}
+
+.studio-theme :focus-visible {
+  outline-color: var(--st-accent);
+}
