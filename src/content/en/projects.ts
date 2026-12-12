@@ -1,42 +1,42 @@
 import type { ProjectCopy } from "@/features/projects/types";
 
 export const projectsCopy: Record<string, ProjectCopy> = {
-  "nadia-freitas-plataforma": {
-    title: "Holistic Platform · Nádia Freitas",
+  "lunaria-plataforma-holistica": {
+    title: "Lunária · Holistic Platform",
     summary:
-      "A digital studio for a numerologist and tarot reader: online schedule, consultation room, tarot table, numerology chart and radionic table in one dashboard.",
+      "A white-label product for numerologists, tarot readers and holistic therapists: online schedule, consultation room, tarot table, numerology chart and radionic table in one dashboard.",
     coverAlt:
       "Two screens of the platform in cream and gold: the overview with KPIs and the tarot table with a three-card spread.",
     galleryAlt: [],
     challenge:
-      "The client works fully online, but her schedule, notes and session tools were spread across different apps. She needed to run a whole session in one place without losing each client's history.",
+      "Therapists who work fully online tend to spread their schedule, notes and session tools across different apps. The goal was to run a whole session in one place without losing each client's history, in a format that could be delivered to many practitioners.",
     solution:
-      "A dashboard in React and strict TypeScript with seven modules: an overview with KPIs and a chart by service, a schedule filtered by service and status, a consultation room with a timer and live session notes, a tarot table with the 22 Major Arcana and three spreads, a Pythagorean numerology chart with a radar of letter frequencies, a guided radionic table protocol, and client, event and feedback management.",
+      "A dashboard in React and strict TypeScript with seven modules: an overview with KPIs and a chart by service, a schedule filtered by service and status, a consultation room with a timer and live session notes, a tarot table with the 22 Major Arcana and three spreads, a Pythagorean numerology chart with a radar of letter frequencies, a guided radionic table protocol, and client, event and feedback management. The practitioner's whole identity lives in a single typed config file.",
     contribution:
-      "Freelance project: requirements with the client, interface design, numerology calculation rules, card content and front-end development.",
+      "Own product: domain research, interface design, numerology calculation rules, card content, white-label architecture and front-end development.",
     outcomes: [
-      "A clickable prototype published on GitHub Pages, with demo data, to validate the flows with the client.",
-      "Visual identity matching her Instagram profile.",
+      "A clickable prototype published on GitHub Pages, with the fictional Lunária brand and demo data.",
+      "White-label: a new practitioner is onboarded by swapping only brand.ts (name, handle, checkout, tagline).",
       "Next steps: a back end with authentication, client records protected under Brazil's data protection law (LGPD) and real video calls.",
     ],
   },
-  "nadia-freitas-ano-pessoal": {
-    title: "Personal Year · Nádia Freitas",
+  "lunaria-ano-pessoal": {
+    title: "Lunária · Personal Year",
     summary:
-      "A lead funnel for a numerologist: visitors enter their name and birth date, leave their contact details and instantly see their Personal Year.",
+      "A white-label lead funnel for numerologists: visitors enter their name and birth date, leave their contact details and instantly see their Personal Year.",
     coverAlt:
       "Three phone screens of the calculator: the landing page, the Personal Year 5 result and the step that asks for email and WhatsApp.",
     galleryAlt: [],
     challenge:
-      "Turn the client's Instagram followers into qualified leads by offering a free, mobile-friendly sample of her work.",
+      "Turn social media followers into qualified leads by offering a free, mobile-friendly sample of the practitioner's work.",
     solution:
       "A page in React and strict TypeScript with a two-step funnel to the result. The Pythagorean Personal Year calculation counts the cycle from the last birthday and shows the math on screen. Each of the 9 years covers work, money, love and the pattern to break. The result can be sent by WhatsApp or email, copied or printed, and a panel exports the leads as CSV.",
     contribution:
-      "Freelance project: funnel copy, mobile-first design, calculation logic, cycle texts and front-end development.",
+      "Own product: funnel copy, mobile-first design, calculation logic, cycle texts, white-label architecture and front-end development.",
     outcomes: [
-      "A complete, responsive funnel published on GitHub Pages, from the first call to action to a shareable result.",
+      "A complete, responsive funnel published on GitHub Pages, with the fictional Lunária brand, from the first call to action to a shareable result.",
       "Email and WhatsApp capture with Brazilian phone masking and an option for international numbers.",
-      "Next steps: store the leads and send the result automatically.",
+      "White-label: name, photo, checkout and brand copy all come from a single config file.",
     ],
   },
   "barbershop": {
