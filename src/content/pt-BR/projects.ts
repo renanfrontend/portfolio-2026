@@ -1,8 +1,8 @@
 import type { ProjectCopy } from "@/features/projects/types";
 
 export const projectsCopy: Record<string, ProjectCopy> = {
-  "nadia-freitas-plataforma": {
-    title: "Plataforma Holística · Nádia Freitas",
+  "lunaria-plataforma-holistica": {
+    title: "Lunária · Plataforma Holística",
     summary:
       "Estúdio digital para uma numeróloga e taróloga: agenda online, sala de consulta, Mesa de Tarot, mapa numerológico e Mesa Radiônica num só painel.",
     coverAlt:
@@ -20,8 +20,8 @@ export const projectsCopy: Record<string, ProjectCopy> = {
       "Próximos passos: back-end com autenticação, prontuários protegidos pela LGPD e videochamada real.",
     ],
   },
-  "nadia-freitas-ano-pessoal": {
-    title: "Ano Pessoal · Nádia Freitas",
+  "lunaria-ano-pessoal": {
+    title: "Lunária · Ano Pessoal",
     summary:
       "Funil de captação para uma numeróloga: a visitante informa nome e data de nascimento, deixa o contato e vê na hora o seu Ano Pessoal.",
     coverAlt:
@@ -37,6 +37,44 @@ export const projectsCopy: Record<string, ProjectCopy> = {
       "Funil completo e responsivo publicado no GitHub Pages, da chamada inicial ao resultado compartilhável.",
       "Captura de e-mail e WhatsApp com máscara brasileira e opção para telefone do exterior.",
       "Próximos passos: persistir os leads e enviar o resultado automaticamente.",
+    ],
+  },
+  "contentforge-ia": {
+    title: "ContentForge IA",
+    summary:
+      "Estúdio de conteúdo para pequenos negócios: nicho, objetivo e tom de voz viram calendário semanal, roteiros de Reels, legendas, Stories e prévia do post.",
+    coverAlt:
+      "Tela do ContentForge IA em azul-marinho e ciano, com cartões do calendário da semana para Reels, post e Stories.",
+    galleryAlt: [],
+    challenge:
+      "Donos de pequenos negócios sabem que precisam postar, mas não têm tempo de planejar conteúdo toda semana. A tela em branco vira o maior gargalo do marketing.",
+    solution:
+      "Aplicação que transforma nicho, objetivo, tom de voz e frequência em um plano semanal completo: calendário clicável, roteiros de Reels com gancho, cenas e CTA, legendas com hashtags, sequência de Stories e prévia visual do post, com copiar e baixar o plano.",
+    contribution:
+      "Projeto da RA Labs: concepção do produto, design da interface, regras de geração de conteúdo e desenvolvimento.",
+    outcomes: [
+      "Demo publicada e código aberto no GitHub.",
+      "Seis nichos atendidos: restaurante, salão de beleza, academia, pet shop, clínica e loja.",
+      "Base para o serviço de gestão de conteúdo com IA da RA Labs.",
+    ],
+  },
+  "ideaforge-3d": {
+    title: "IdeaForge 3D",
+    summary:
+      "Descreva uma ideia de negócio e receba a prévia 3D interativa do produto, funcionalidades priorizadas, stack recomendada, roadmap e estimativa de investimento.",
+    coverAlt:
+      "Tela do IdeaForge 3D em azul-marinho e ciano, com os módulos do produto em 3D ligados a MVP, roadmap, stack e estimativa.",
+    galleryAlt: [],
+    challenge:
+      "Boas ideias morrem porque ninguém enxerga o produto, o custo e o caminho antes de investir em desenvolvimento.",
+    solution:
+      "Aplicação que recebe a descrição da ideia, o tipo de produto, o público e o nível de ambição, e monta uma prévia 3D interativa com módulos por prioridade, funcionalidades, stack, roadmap em fases e estimativas que recalculam ao ajustar o escopo.",
+    contribution:
+      "Projeto da RA Labs: concepção do produto, visualização 3D no navegador, regras de estimativa e desenvolvimento.",
+    outcomes: [
+      "Demo publicada e código aberto no GitHub.",
+      "Cinco exemplos clicáveis de ideias para explorar sem preencher nada.",
+      "Resumo do projeto pronto para copiar e compartilhar.",
     ],
   },
   "barbershop": {
