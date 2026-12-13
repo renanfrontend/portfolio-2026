@@ -1,8 +1,8 @@
 import type { ProjectCopy } from "@/features/projects/types";
 
 export const projectsCopy: Record<string, ProjectCopy> = {
-  "nadia-freitas-plataforma": {
-    title: "Holistic Platform · Nádia Freitas",
+  "lunaria-plataforma-holistica": {
+    title: "Lunária · Holistic Platform",
     summary:
       "A digital studio for a numerologist and tarot reader: online schedule, consultation room, tarot table, numerology chart and radionic table in one dashboard.",
     coverAlt:
@@ -20,8 +20,8 @@ export const projectsCopy: Record<string, ProjectCopy> = {
       "Next steps: a back end with authentication, client records protected under Brazil's data protection law (LGPD) and real video calls.",
     ],
   },
-  "nadia-freitas-ano-pessoal": {
-    title: "Personal Year · Nádia Freitas",
+  "lunaria-ano-pessoal": {
+    title: "Lunária · Personal Year",
     summary:
       "A lead funnel for a numerologist: visitors enter their name and birth date, leave their contact details and instantly see their Personal Year.",
     coverAlt:
@@ -37,6 +37,44 @@ export const projectsCopy: Record<string, ProjectCopy> = {
       "A complete, responsive funnel published on GitHub Pages, from the first call to action to a shareable result.",
       "Email and WhatsApp capture with Brazilian phone masking and an option for international numbers.",
       "Next steps: store the leads and send the result automatically.",
+    ],
+  },
+  "contentforge-ia": {
+    title: "ContentForge IA",
+    summary:
+      "A content studio for small businesses: niche, goal and tone of voice become a weekly calendar, Reels scripts, captions, Stories and a post preview.",
+    coverAlt:
+      "ContentForge IA screen in dark navy and cyan, with weekly calendar cards for Reels, posts and Stories.",
+    galleryAlt: [],
+    challenge:
+      "Small business owners know they need to post, but have no time to plan content every week. The blank page becomes the biggest marketing bottleneck.",
+    solution:
+      "An app that turns niche, goal, tone of voice and frequency into a complete weekly plan: a clickable calendar, Reels scripts with hook, scenes and CTA, captions with hashtags, a Stories sequence and a visual post preview, with copy and download options.",
+    contribution:
+      "RA Labs project: product concept, interface design, content generation rules and development.",
+    outcomes: [
+      "Live demo and open-source code on GitHub.",
+      "Six niches covered: restaurant, beauty salon, gym, pet shop, clinic and store.",
+      "Foundation for RA Labs' AI content management service.",
+    ],
+  },
+  "ideaforge-3d": {
+    title: "IdeaForge 3D",
+    summary:
+      "Describe a business idea and get an interactive 3D product preview, prioritized features, a recommended stack, a roadmap and an investment estimate.",
+    coverAlt:
+      "IdeaForge 3D screen in dark navy and cyan, with 3D product modules linked to MVP, roadmap, stack and estimate.",
+    galleryAlt: [],
+    challenge:
+      "Good ideas die because nobody can see the product, the cost and the path before investing in development.",
+    solution:
+      "An app that takes the idea description, product type, audience and ambition level, and builds an interactive 3D preview with modules by priority, features, stack, a phased roadmap and estimates that recalculate as scope changes.",
+    contribution:
+      "RA Labs project: product concept, in-browser 3D visualization, estimation rules and development.",
+    outcomes: [
+      "Live demo and open-source code on GitHub.",
+      "Five clickable example ideas to explore with no typing.",
+      "A project summary ready to copy and share.",
     ],
   },
   "barbershop": {

@@ -8,8 +8,8 @@ const github = (repo: string) => `https://github.com/renanfrontend/${repo}`;
  */
 export const projectsBase: ProjectBase[] = [
   {
-    id: "nadia-freitas-plataforma",
-    slug: "nadia-freitas-plataforma",
+    id: "lunaria-plataforma-holistica",
+    slug: "lunaria-plataforma-holistica",
     category: "dashboard",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Recharts"],
     kind: "professional",
@@ -23,8 +23,8 @@ export const projectsBase: ProjectBase[] = [
     updatedAt: "2026-12-04",
   },
   {
-    id: "nadia-freitas-ano-pessoal",
-    slug: "nadia-freitas-ano-pessoal",
+    id: "lunaria-ano-pessoal",
+    slug: "lunaria-ano-pessoal",
     category: "web",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     kind: "professional",
@@ -36,6 +36,36 @@ export const projectsBase: ProjectBase[] = [
     liveUrl: "https://renanfrontend.github.io/nadia-freitas-ano-pessoal/",
     createdAt: "2026-12-04",
     updatedAt: "2026-12-04",
+  },
+  {
+    id: "contentforge-ia",
+    slug: "contentforge-ia",
+    category: "ai",
+    technologies: ["JavaScript", "IA Generativa", "UX Writing", "Automação"],
+    kind: "personal",
+    status: "live",
+    featured: true,
+    cover: { src: "/images/projects/contentforge-ia.svg", width: 1600, height: 1000 },
+    gallery: [],
+    repositoryUrl: github("contentforge-ia"),
+    liveUrl: "https://contentforge-ia.vercel.app",
+    createdAt: "2026-12-12",
+    updatedAt: "2026-12-13",
+  },
+  {
+    id: "ideaforge-3d",
+    slug: "ideaforge-3d",
+    category: "ai",
+    technologies: ["JavaScript", "WebGL", "IA Generativa", "Produto"],
+    kind: "personal",
+    status: "live",
+    featured: true,
+    cover: { src: "/images/projects/ideaforge-3d.svg", width: 1600, height: 1000 },
+    gallery: [],
+    repositoryUrl: github("Ideaforge-3d"),
+    liveUrl: "https://muse.ai/s/ideaforge-3d-en7eu1xaxfkxrxw/3nTx0A9WX0x5b3GO2WGRZMzugCRvjFm4CGk6gw5R5zM",
+    createdAt: "2026-12-12",
+    updatedAt: "2026-12-13",
   },
   {
     id: "barbershop", slug: "barbershop", category: "web",
@@ -223,4 +253,4 @@ export const projectsBase: ProjectBase[] = [
  * Ordem dos destaques na home: os melhores projetos com site no ar.
  * Projetos do GitHub com o tópico "portfolio-destaque" entram depois destes.
  */
-export const highlightOrder = ["barbershop", "xadrez-quest", "violao-quest", "nadia-freitas-plataforma", "nadia-freitas-ano-pessoal", "visionstock-ai", "logiflow-3d", "lazuli-arcade", "upbeats-karaoke-player", "fnaf-web", "manor-escape", "gemini-beyond-prompts", "escudo-cidadao"];
+export const highlightOrder = ["barbershop", "xadrez-quest", "violao-quest", "contentforge-ia", "ideaforge-3d", "lunaria-plataforma-holistica", "lunaria-ano-pessoal", "visionstock-ai", "logiflow-3d", "lazuli-arcade", "upbeats-karaoke-player", "fnaf-web", "manor-escape", "gemini-beyond-prompts", "escudo-cidadao"];
