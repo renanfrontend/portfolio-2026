@@ -1,10 +1,10 @@
 {
   "meta": {
-    "siteTitle": "Renan Augusto: Desenvolvedor Frontend Sênior React e Next.js",
-    "siteDescription": "Desenvolvedor frontend sênior em São Paulo, especialista em React, Next.js e TypeScript. Sites, dashboards, integrações e automação com IA.",
+    "siteTitle": "Site que vende + automação no WhatsApp | RA Labs — Renan Augusto",
+    "siteDescription": "RA Labs: site profissional a partir de R$ 497, automação no WhatsApp com LGPD e gestão de redes para pequenos negócios. Atendimento online para todo o Brasil.",
     "home": {
-      "title": "Renan Augusto: Desenvolvedor Frontend Sênior React e Next.js",
-      "description": "Desenvolvedor frontend sênior em São Paulo: React, Next.js e TypeScript. Sites, dashboards, integrações e automação com IA. Veja projetos e fale comigo."
+      "title": "Site que vende + automação no WhatsApp | RA Labs — Renan Augusto",
+      "description": "Você posta e não vende? Site que fecha a partir de R$ 497, WhatsApp que responde e conteúdo por intenção. RA Labs, online para todo o Brasil. Chama no WhatsApp."
     },
     "about": {
       "title": "Sobre: desenvolvedor frontend sênior, React e Next.js",
@@ -67,14 +67,14 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Disponível para vagas e projetos",
+      "eyebrow": "RA Labs · sites, automação e IA para negócios",
       "firstName": "Renan",
       "lastName": "Augusto",
-      "role": "Desenvolvedor Frontend Sênior",
-      "location": "São Paulo, Brasil · Remoto ou híbrido",
-      "lead": "Construo interfaces e sistemas web com React, Next.js e TypeScript: de dashboards corporativos a produtos com IA, do componente ao deploy.",
-      "primaryCta": "Explorar projetos",
-      "secondaryCta": "Conversar sobre um projeto",
+      "role": "Site que vende + automação no WhatsApp",
+      "location": "Atendimento online para todo o Brasil",
+      "lead": "Você posta e não vende? Eu construo o caminho completo: site que fecha, WhatsApp que responde e conteúdo planejado por intenção — a partir de R$ 497, com LGPD.",
+      "primaryCta": "Quero vender pelo site",
+      "secondaryCta": "Ver prova e projetos",
       "portraitLabel": "Retrato de Renan Augusto formado por caracteres em chuva, no estilo Matrix",
       "particlesCount": "Retrato com {count} caracteres",
       "portraitHint": "Passe o cursor para decodificar."

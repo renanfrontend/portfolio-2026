@@ -17,7 +17,8 @@ import { getServices } from "@/features/services/server/queries";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { buildPageMetadata } from "@/lib/seo";
-import { jsonLd, personSchema, websiteSchema } from "@/lib/structured-data";
+import { faqSchema, jsonLd, personSchema, professionalServiceSchema, websiteSchema } from "@/lib/structured-data";
+import { RaLabsGrowthSection, raLabsFaq } from "@/features/home/components/ra-labs-growth-section";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
@@ -41,8 +42,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      <JsonLd data={jsonLd(websiteSchema(locale, dict.meta.siteDescription), personSchema(locale, dict.home.hero.role))} />
+      <JsonLd data={jsonLd(websiteSchema(locale, dict.meta.siteDescription), personSchema(locale, dict.home.hero.role), ...(locale === "pt-BR" ? [professionalServiceSchema(), faqSchema(raLabsFaq)] : []))} />
       <HeroSection locale={locale} dict={dict} />
+      {locale === "pt-BR" && <RaLabsGrowthSection />}
       <FactsStrip dict={dict} />
       <CompaniesStrip locale={locale} label={dict.home.companies} experience={profile.experience} />
       <Section aria-labelledby="expertise-title">

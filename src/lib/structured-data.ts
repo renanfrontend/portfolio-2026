@@ -91,3 +91,34 @@ export function projectSchema(input: {
 export function jsonLd(...nodes: object[]) {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": nodes });
 }
+
+/** RA Labs: serviço profissional com ofertas reais e área atendida nacional. */
+export function professionalServiceSchema() {
+  return {
+    "@type": "ProfessionalService",
+    "@id": absoluteUrl("/#ra-labs"),
+    name: "RA Labs",
+    url: absoluteUrl("/pt-BR"),
+    email: `mailto:${siteConfig.email}`,
+    telephone: "+55-11-93516-5951",
+    areaServed: { "@type": "Country", name: "Brasil" },
+    founder: { "@id": personId() },
+    sameAs: ["https://www.instagram.com/renanaugusto.labs"],
+    makesOffer: [
+      { "@type": "Offer", name: "Site profissional", price: "497", priceCurrency: "BRL" },
+      { "@type": "Offer", name: "Site + IA no WhatsApp", price: "697", priceCurrency: "BRL" },
+      { "@type": "Offer", name: "Gestão de redes sociais", price: "497", priceCurrency: "BRL" },
+    ],
+  };
+}
+
+export function faqSchema(items: readonly { q: string; a: string }[]) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
