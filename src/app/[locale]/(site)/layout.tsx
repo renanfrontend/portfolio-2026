@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { IntroScreen } from "@/components/shared/intro-screen";
 import { WhatsappButton } from "@/components/shared/whatsapp-button";
 import { TrafficAnalytics } from "@/components/shared/traffic-analytics";
+import { AdsTracking } from "@/components/shared/ads-tracking";
 import { Suspense } from "react";
 import { getProjects } from "@/features/projects/server/queries";
 import { getServices } from "@/features/services/server/queries";
@@ -31,6 +32,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[lo
       <SiteFooter locale={locale} dict={dict} />
       <Suspense fallback={null}>
         <TrafficAnalytics locale={locale} measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? ""} />
+        <AdsTracking metaPixelId={process.env.NEXT_PUBLIC_META_PIXEL_ID ?? ""} googleAdsId={process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? ""} />
       </Suspense>
       <WhatsappButton
         label={dict.contact.whatsappCta}

@@ -37,11 +37,11 @@ export function HeroSection({ locale, dict }: HeroSectionProps) {
           <p className="mt-6 max-w-xl text-lg text-fg-muted">{hero.lead}</p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={localePath(locale, "/projetos")} size="lg">
+            <ButtonLink href={locale === "pt-BR" ? localePath(locale, "/pacotes?utm_source=site&utm_medium=hero&utm_campaign=ra-labs") : localePath(locale, "/projetos")} size="lg">
               {hero.primaryCta}
               <ArrowRightIcon width={18} height={18} />
             </ButtonLink>
-            <ButtonLink href={localePath(locale, "/contato")} size="lg" variant="secondary">
+            <ButtonLink href={locale === "pt-BR" ? localePath(locale, "/projetos") : localePath(locale, "/contato")} size="lg" variant="secondary">
               {hero.secondaryCta}
             </ButtonLink>
           </div>
