@@ -32,7 +32,11 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[lo
       <SiteFooter locale={locale} dict={dict} />
       <Suspense fallback={null}>
         <TrafficAnalytics locale={locale} measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? ""} />
-        <AdsTracking metaPixelId={process.env.NEXT_PUBLIC_META_PIXEL_ID ?? ""} googleAdsId={process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? ""} />
+        <AdsTracking
+          metaPixelId={process.env.NEXT_PUBLIC_META_PIXEL_ID ?? ""}
+          googleAdsId={process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? ""}
+          googleAdsConversionLabel={process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL ?? ""}
+        />
       </Suspense>
       <WhatsappButton
         label={dict.contact.whatsappCta}
