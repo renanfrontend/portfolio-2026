@@ -127,6 +127,12 @@
 }
 
 @layer components {
+  /* Símbolo RA: mesmo degradê do ícone do site, nos dois temas. */
+  .brand-mark {
+    background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 55%, #a855f7 100%);
+    color: #03141a;
+  }
+
   /* Matriz de pontos, no mesmo idioma visual do retrato em meio-tom. */
   .bg-grid {
     background-image: radial-gradient(var(--grid-line) 1.2px, transparent 1.6px);

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLockup } from "@/components/shared/brand-lockup";
 import { SocialLinks } from "@/components/shared/social-links";
 import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
@@ -15,8 +16,8 @@ export async function SiteFooter({ locale, dict }: { locale: Locale; dict: Dicti
     <footer className="border-t border-border bg-bg-elevated">
       <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
-          <p className="font-display text-lg font-bold text-fg">{siteConfig.fullName}</p>
-          <p className="mt-2 max-w-xs text-sm text-fg-muted">{dict.footer.tagline}</p>
+          <BrandLockup locale={locale} />
+          <p className="mt-4 max-w-xs text-sm text-fg-muted">{dict.footer.tagline}</p>
         </div>
 
         <nav aria-label={dict.footer.navigation}>

@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     metadataBase: new URL(siteConfig.url),
     title: { default: dict.meta.siteTitle, template: `%s | ${siteConfig.name}` },
     description: dict.meta.siteDescription,
-    applicationName: siteConfig.name,
+    applicationName: siteConfig.brand,
     authors: [{ name: siteConfig.fullName, url: siteConfig.url }],
     creator: siteConfig.fullName,
     robots: isIndexable() ? { index: true, follow: true } : { index: false, follow: false },

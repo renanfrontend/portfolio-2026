@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { BrandLockup } from "@/components/shared/brand-lockup";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { ButtonLink } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { brandSignature } from "@/lib/brand";
 import { localePath } from "@/lib/links";
 import { Container } from "./container";
 import { DesktopNav } from "./desktop-nav";
@@ -18,14 +20,8 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-bg/80 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/65">
       <Container className="relative flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
-        <Link href={localePath(locale)} className="group flex items-center gap-3" aria-label={`Renan Augusto, ${dict.common.home}`}>
-          <span
-            aria-hidden
-            className="grid size-9 place-items-center rounded-xl bg-accent font-mono text-sm font-bold text-accent-fg transition-transform group-hover:-rotate-6 motion-reduce:transition-none"
-          >
-            RA
-          </span>
-          <span className="hidden font-display text-[0.95rem] font-bold text-fg min-[400px]:inline">Renan Augusto</span>
+        <Link href={localePath(locale)} className="group" aria-label={`${brandSignature(locale).full}, ${dict.common.home}`}>
+          <BrandLockup locale={locale} compact />
         </Link>
 
         <DesktopNav items={items} label={dict.nav.label} />
