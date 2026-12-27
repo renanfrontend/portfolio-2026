@@ -17,10 +17,21 @@ declare global {
  * estiverem configurados na Vercel E o visitante tiver dado consentimento.
  * Conversões: clique no WhatsApp vira Lead (Meta) / conversão (Google Ads).
  */
-export function AdsTracking({ metaPixelId, googleAdsId }: { metaPixelId: string; googleAdsId: string }) {
+export function AdsTracking({
+  metaPixelId,
+  googleAdsId,
+  googleAdsConversionLabel,
+}: {
+  metaPixelId: string;
+  googleAdsId: string;
+  googleAdsConversionLabel: string;
+}) {
   const consent = useSyncExternalStore(subscribeConsent, getConsent, () => null);
   const validMeta = /^\d{10,20}$/.test(metaPixelId);
   const validGoogle = /^AW-\d+$/.test(googleAdsId);
+  const conversionSendTo = /^[A-Za-z0-9_-]+$/.test(googleAdsConversionLabel)
+    ? `${googleAdsId}/${googleAdsConversionLabel}`
+    : googleAdsId;
   const active = consent === "granted" && (validMeta || validGoogle);
 
   useEffect(() => {
@@ -31,11 +42,11 @@ export function AdsTracking({ metaPixelId, googleAdsId }: { metaPixelId: string;
       const url = new URL(anchor.href, window.location.origin);
       if (url.hostname !== "wa.me" && url.hostname !== "api.whatsapp.com") return;
       if (validMeta) window.fbq?.("track", "Lead", { content_name: "whatsapp_click" });
-      if (validGoogle) window.gtag?.("event", "conversion", { send_to: googleAdsId });
+      if (validGoogle) window.gtag?.("event", "conversion", { send_to: conversionSendTo });
     }
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [active, validMeta, validGoogle, googleAdsId]);
+  }, [active, validMeta, validGoogle, conversionSendTo]);
 
   if (!active) return null;
   return (
