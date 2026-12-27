@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
+import { siteConfig } from "@/config/site";
+import { brandSignature } from "@/lib/brand";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Renan Augusto: Desenvolvedor Frontend Sênior",
-    short_name: "Renan Augusto",
+    name: brandSignature("pt-BR").full,
+    short_name: siteConfig.brand,
     description: "Portfólio e consultoria: React, Next.js, TypeScript e automação com IA.",
     start_url: "/pt-BR",
     display: "standalone",

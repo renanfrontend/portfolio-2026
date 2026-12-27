@@ -15,6 +15,8 @@ function resolveSiteUrl(): string {
 }
 
 export const siteConfig = {
+  /** Marca comercial. A assinatura completa sai de brandSignature(). */
+  brand: "RA Labs",
   name: "Renan Augusto",
   fullName: "Renan Augusto dos Santos",
   url: resolveSiteUrl(),

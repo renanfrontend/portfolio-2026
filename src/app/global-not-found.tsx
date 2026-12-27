@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const display = Space_Grotesk({ subsets: ["latin"], weight: ["700"], variable: "--font-display-face", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "404 | Renan Augusto",
+  title: "404 | RA Labs por Renan Augusto",
   description: "Página não encontrada. Page not found.",
   robots: { index: false, follow: false },
 };

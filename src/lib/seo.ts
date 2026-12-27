@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { brandSignature } from "@/lib/brand";
 import { locales, openGraphLocale, type Locale } from "@/i18n/config";
 
 type ShareImage = { url: string; width: number; height: number; alt: string };
@@ -59,7 +60,7 @@ export function buildPageMetadata({
     },
     openGraph: {
       type,
-      siteName: siteConfig.name,
+      siteName: brandSignature(locale).full,
       locale: openGraphLocale[locale],
       alternateLocale: availableLocales.filter((item) => item !== locale).map((item) => openGraphLocale[item]),
       url: absoluteUrl(`/${locale}${path}`),
