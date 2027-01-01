@@ -29,7 +29,7 @@ import { localePath, whatsappHref } from "@/lib/links";
 import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/structured-data";
 
-/** Oferta para negócios locais de Guarulhos e SP: existe só em português (o proxy redireciona /en/pacotes). */
+/** Oferta para negócios de todo o Brasil (online): existe só em português (o proxy redireciona /en/pacotes). */
 const PAGE_LOCALE = "pt-BR" satisfies Locale;
 const PATH = "/pacotes";
 
@@ -107,10 +107,7 @@ export default async function PacotesPage({ params }: PageProps<"/[locale]/pacot
       description: t.meta.description,
       serviceType: "Criação de site e automação de WhatsApp com IA",
       provider: { "@id": absoluteUrl("/#renan") },
-      areaServed: [
-        { "@type": "City", name: "Guarulhos" },
-        { "@type": "City", name: "São Paulo" },
-      ],
+      areaServed: { "@type": "Country", name: "Brasil" },
       url: absoluteUrl(`/${locale}${PATH}`),
       offers: packages.map((item) => ({
         "@type": "Offer",

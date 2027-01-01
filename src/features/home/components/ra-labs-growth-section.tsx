@@ -29,6 +29,14 @@ const intentions = [
     href: RA_LABS_WHATSAPP,
   },
   {
+    id: "agendamento-online",
+    title: "Agendamento online sem perder horário",
+    pain: "Cliente quer marcar, você está atendendo e a conversa fica para depois.",
+    offer: "Agenda RA Labs: Essencial R$ 49,90/mês, Profissional R$ 119,90/mês e Premium R$ 229,90/mês. Demo aberta para testar antes de contratar.",
+    cta: "Testar a agenda",
+    href: "https://ra-agenda-demo.vercel.app",
+  },
+  {
     id: "gestao-redes",
     title: "Gestão de redes pra quem posta e não vende",
     pain: "Sem tempo pra planejar, você posta no escuro e o algoritmo não distribui.",
@@ -48,11 +56,11 @@ const proof = [
 export const raLabsFaq = [
   {
     q: "Quanto custa um site para meu negócio?",
-    a: "Site profissional a partir de R$ 497 (pagamento único). Site com IA no atendimento pelo WhatsApp: R$ 697. Gestão de redes sociais: planos de R$ 497, R$ 897 e R$ 1.497 por mês. O escopo é combinado antes de começar, sem surpresa.",
+    a: "Site profissional a partir de R$ 497 (pagamento único). Site com IA no atendimento pelo WhatsApp: R$ 697. Agenda online: R$ 49,90, R$ 119,90 e R$ 229,90 por mês. Gestão de redes sociais: planos de R$ 497, R$ 897 e R$ 1.497 por mês. O escopo é combinado antes de começar, sem surpresa.",
   },
   {
-    q: "Vocês atendem só Guarulhos ou São Paulo?",
-    a: "Atendimento online para todo o Brasil. Todo o processo — conversa, proposta, entrega e suporte — é feito pela internet.",
+    q: "Como funciona a agenda online?",
+    a: "Seu cliente escolhe serviço e horário pelo celular e confirma pelo WhatsApp. Planos Essencial R$ 49,90/mês, Profissional R$ 119,90/mês e Premium R$ 229,90/mês, com atendimento online para todo o Brasil.",
   },
   {
     q: "A automação no WhatsApp é permitida? E a LGPD?",
@@ -80,7 +88,7 @@ export function RaLabsGrowthSection() {
         conteúdo no automático, com LGPD. Online para todo o Brasil.
       </p>
 
-      <ul className="mt-12 grid gap-5 md:grid-cols-3">
+      <ul className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         {intentions.map((item) => (
           <li key={item.id} id={item.id} className="flex flex-col rounded-2xl border border-border bg-bg-elevated p-6">
             <h3 className="text-lg font-bold text-fg">{item.title}</h3>
