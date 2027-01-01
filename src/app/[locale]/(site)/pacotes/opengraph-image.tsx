@@ -28,7 +28,7 @@ export default function OpengraphImage() {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26, color: "#a2b2ae" }}>
           <div style={{ width: 14, height: 14, borderRadius: 999, background: "#4ade80" }} />
-          Studios de estética, salões e comércio local · Guarulhos e SP
+          Studios, salões e comércio · atendimento online para todo o Brasil
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 68, fontWeight: 800, letterSpacing: -2, lineHeight: 1.05, maxWidth: 1040 }}>Site profissional + WhatsApp com IA</div>

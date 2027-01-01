@@ -1,19 +1,19 @@
 import type { AuthorityFact, FaqItem, FeatureCard } from "@/features/local-business/types";
 
 /**
- * Textos da página /pacotes (somente pt-BR: a oferta é para negócios locais de Guarulhos e SP).
+ * Textos da página /pacotes (somente pt-BR: a oferta é para negócios de todo o Brasil, atendimento online).
  * Preços, prazos e entregáveis dos pacotes ficam em src/content/local-business-packages.ts.
  */
 export const localBusinessPage = {
   meta: {
-    title: "Site e WhatsApp com IA para studios de estética e comércio local em Guarulhos",
+    title: "Site, agendamento e WhatsApp com IA para negócios em todo o Brasil",
     description:
-      "Página profissional e triagem com IA no WhatsApp para studios de sobrancelhas, salões e comércio local em Guarulhos e SP. No ar em 48h, pagamento único a partir de R$ 497, com nota fiscal.",
+      "Site profissional, agendamento online e triagem com IA no WhatsApp para studios, salões, clínicas e comércio em todo o Brasil. Atendimento online, no ar em 48h, a partir de R$ 497, com nota fiscal.",
     ogAlt: "Site e WhatsApp com IA para studios e comércio local, no ar em 48h",
   },
   breadcrumb: "Pacotes para negócios locais",
   hero: {
-    badge: "Para studios de estética, salões e comércio local · Guarulhos e SP",
+    badge: "Para studios, salões, clínicas e comércio · atendimento online para todo o Brasil",
     title: "Seu negócio com site profissional e WhatsApp que responde sozinho,",
     titleHighlight: "no ar em 48 horas",
     lead:
